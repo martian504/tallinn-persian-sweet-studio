@@ -3,6 +3,6 @@ Owner's photographs still to add, asked for one at a time in this order (each wa
 - [x] Tiramisu
 - [x] New York Cookies
 - [x] Caramel Cheesecake
-- [ ] Oreo Cheesecake
+- [x] Oreo Cheesecake
 - [ ] Chocolate Cheesecake
 - [ ] Peanut Butter Cheesecake

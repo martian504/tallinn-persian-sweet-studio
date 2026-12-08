@@ -35,6 +35,7 @@ import nyCookiesTray from "@/assets/products/new-york-cookies-tray.jpg.asset.jso
 import caramelCheesecake from "@/assets/products/caramel-cheesecake.jpg.asset.json";
 import caramelCheesecakeCrumb from "@/assets/products/caramel-cheesecake-crumb.jpg.asset.json";
 import caramelCheesecakeSwirl from "@/assets/products/caramel-cheesecake-swirl.jpg.asset.json";
+import oreoCheesecake from "@/assets/products/oreo-cheesecake.jpg.asset.json";
 import puffsBowl from "@/assets/products/cream-puffs-bowl.jpg.asset.json";
 import puffsFilling from "@/assets/products/cream-puffs-filling.jpg.asset.json";
 import qottab from "@/assets/products/persian-qottab.jpg.asset.json";
@@ -402,7 +403,12 @@ export const products: Product[] = [
     story: [],
     ingredients: [],
     flavor: [],
-    images: [],
+    images: [
+      {
+        url: oreoCheesecake.url,
+        alt: { en: "A cheesecake on a white plate, topped with Oreo biscuits and berries, seen from above" },
+      },
+    ],
   },
   {
     slug: "chocolate-cheesecake",
