@@ -96,7 +96,6 @@ function ProductPage() {
                   key={img.url}
                   src={img.url}
                   alt={loc(img.alt)}
-                  loading="lazy"
                   className="h-auto w-full bg-muted"
                 />
               ))}

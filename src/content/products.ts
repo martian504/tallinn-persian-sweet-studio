@@ -4,6 +4,9 @@
 // Photographs: only the owner's own photos. Upload one with lovable-assets, import its
 // pointer here and add { url: photo.url, alt: { en: "..." } } to that product's `images`.
 import type { Localized } from "@/i18n";
+import puffsBoxes from "@/assets/products/cream-puffs-boxes.jpg.asset.json";
+import puffsBowl from "@/assets/products/cream-puffs-bowl.jpg.asset.json";
+import puffsFilling from "@/assets/products/cream-puffs-filling.jpg.asset.json";
 import qottab from "@/assets/products/persian-qottab.jpg.asset.json";
 import qottabCollage from "@/assets/products/persian-qottab-collage.jpg.asset.json";
 
@@ -117,7 +120,11 @@ export const products: Product[] = [
     flavor: [{ en: "Light" }, { en: "Creamy" }],
     sizes: [{ label: { en: "One piece" }, priceEur: 1, unit: { en: "per piece" } }],
     allergens: [],
-    images: [],
+    images: [
+      { url: puffsBoxes.url, alt: { en: "Two window boxes filled with golden cream puffs" } },
+      { url: puffsBowl.url, alt: { en: "Cream puffs piled in a blue floral bowl" } },
+      { url: puffsFilling.url, alt: { en: "A cream puff cut in half to show the cream filling" } },
+    ],
   },
   {
     slug: "persian-baklava",
