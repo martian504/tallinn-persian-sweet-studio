@@ -1,3 +1,3 @@
 # Roadmap
 
-- [ ] Place the owner's real logo (waiting on the file: IMG_0927.PNG did not arrive) and set the browser-tab icon from it
+- [ ] Add the owner's own photograph to each product, one at a time (waiting on uploads): Persian Qottab, Large Cream Puffs, Persian Baklava, Saffron Rosewater & Pistachio Cake, Carrot Walnut & Cinnamon Cake, Chocolate Bibi Cake, Swiss Rolls, Persian Barbari Bread

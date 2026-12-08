@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
-import heroImage from "@/assets/hero.jpg.asset.json";
 import storyImage from "@/assets/story.jpg.asset.json";
+import { LogoEmblem, logoBackground } from "@/components/site/Logo";
 import { InstagramSection } from "@/components/site/InstagramSection";
 import { ProductCard } from "@/components/site/ProductCard";
 import { Reveal } from "@/components/site/Reveal";
@@ -31,34 +31,33 @@ function Index() {
 
   return (
     <>
-      {/* Hero */}
-      <section className="relative isolate flex min-h-svh items-end overflow-hidden bg-chocolate text-background">
-        <img
-          src={heroImage.url}
-          alt=""
-          fetchPriority="high"
-          width={1792}
-          height={1008}
-          className="animate-hero-zoom absolute inset-0 -z-20 size-full object-cover"
-        />
-        <div className="absolute inset-0 -z-10 bg-linear-to-t from-chocolate/85 via-chocolate/35 to-chocolate/40" />
-        <div className="mx-auto w-full max-w-7xl px-5 pb-16 pt-40 sm:px-8 sm:pb-24">
-          <p className="eyebrow text-background/85">{h.heroEyebrow}</p>
-          <h1 className="mt-6 max-w-3xl text-balance text-5xl leading-[1.02] sm:text-7xl lg:text-8xl">
-            {h.heroTitle}
-          </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-background/90 sm:text-xl">
-            {h.heroIntro}
-          </p>
-          <div className="mt-10 flex flex-wrap gap-4">
-            <Button asChild variant="cream" size="lg">
-              <Link to="/collection">{t.common.exploreCollection}</Link>
-            </Button>
-            <Button asChild variant="outlineLight" size="lg">
-              <a href={site.instagramUrl} target="_blank" rel="noreferrer">
-                @{site.instagramHandle}
-              </a>
-            </Button>
+      {/* Opening section: the owner's logo on a surface of the same colour */}
+      <section
+        className="flex min-h-svh items-center text-foreground"
+        style={{ backgroundColor: logoBackground }}
+      >
+        <div className="mx-auto grid w-full max-w-7xl items-center gap-10 px-5 pb-16 pt-28 sm:px-8 lg:grid-cols-2 lg:gap-16 lg:pb-20">
+          <div className="animate-hero-fade mx-auto w-full max-w-[22rem] sm:max-w-md lg:order-2 lg:max-w-[34rem]">
+            <LogoEmblem />
+          </div>
+          <div className="text-center lg:text-left">
+            <p className="eyebrow text-primary">{h.heroEyebrow}</p>
+            <h1 className="mt-6 text-balance text-5xl leading-[1.04] sm:text-6xl xl:text-7xl">
+              {h.heroTitle}
+            </h1>
+            <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-foreground/80 sm:text-xl lg:mx-0">
+              {h.heroIntro}
+            </p>
+            <div className="mt-10 flex flex-wrap justify-center gap-4 lg:justify-start">
+              <Button asChild size="lg">
+                <Link to="/collection">{t.common.exploreCollection}</Link>
+              </Button>
+              <Button asChild variant="outline" size="lg">
+                <a href={site.instagramUrl} target="_blank" rel="noreferrer">
+                  @{site.instagramHandle}
+                </a>
+              </Button>
+            </div>
           </div>
         </div>
       </section>

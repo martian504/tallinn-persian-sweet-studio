@@ -206,17 +206,19 @@
   }
 }
 
-@keyframes hero-zoom {
+@keyframes hero-fade {
   from {
-    transform: scale(1.08);
+    opacity: 0;
+    transform: translateY(0.75rem);
   }
   to {
-    transform: scale(1);
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
-@utility animate-hero-zoom {
-  animation: hero-zoom 2.4s cubic-bezier(0.2, 0.6, 0.2, 1) both;
+@utility animate-hero-fade {
+  animation: hero-fade 1.4s cubic-bezier(0.2, 0.6, 0.2, 1) both;
   @media (prefers-reduced-motion: reduce) {
     animation: none;
   }

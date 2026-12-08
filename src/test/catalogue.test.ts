@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { categories, getProduct, lowestSize, products } from "@/content/products";
+import { categories, getProduct, products } from "@/content/products";
 import { formatPrice } from "@/i18n";
 import { orderInquirySchema } from "@/lib/orders.schema";
 
@@ -29,11 +29,6 @@ describe("menu prices", () => {
     expect(price("carrot-walnut-cinnamon-cake", "With cream cheese")).toBe(28);
     expect(price("saffron-rosewater-pistachio-cake", "Whole")).toBe(35);
     expect(price("chocolate-bibi-cake", "Whole")).toBe(45);
-  });
-
-  it("uses the lowest price for the card", () => {
-    const qottab = getProduct("persian-qottab");
-    expect(qottab && lowestSize(qottab).priceEur).toBe(12);
   });
 
   it("gives every product a unique address and a known category", () => {

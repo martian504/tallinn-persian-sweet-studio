@@ -1,6 +1,7 @@
 import { createFileRoute, Link, notFound, type ErrorComponentProps } from "@tanstack/react-router";
 import { ArrowLeft, Instagram } from "lucide-react";
 import { ProductCard } from "@/components/site/ProductCard";
+import { ProductPhoto } from "@/components/site/ProductPhoto";
 import { Reveal } from "@/components/site/Reveal";
 import { Button } from "@/components/ui/button";
 import { categories, getProduct, products } from "@/content/products";
@@ -64,7 +65,7 @@ function Detail({ title, children }: { title: string; children: React.ReactNode 
 function ProductPage() {
   const { product } = Route.useLoaderData();
   const category = categories.find((c) => c.id === product.category);
-  const [main, ...rest] = product.images;
+  const rest = product.images.slice(1);
   const related = products
     .filter((p) => p.slug !== product.slug)
     .sort(
@@ -86,16 +87,7 @@ function ProductPage() {
 
       <article className="mx-auto grid max-w-7xl gap-10 px-5 pb-20 pt-8 sm:px-8 lg:grid-cols-[1.05fr_1fr] lg:gap-20">
         <div className="space-y-4 lg:sticky lg:top-28 lg:self-start">
-          {main ? (
-            <img
-              src={main.url}
-              alt={loc(main.alt)}
-              fetchPriority="high"
-              width={1100}
-              height={1375}
-              className="aspect-[4/5] w-full bg-muted object-cover"
-            />
-          ) : null}
+          <ProductPhoto product={product} priority />
           {rest.length > 0 ? (
             <div className="grid grid-cols-2 gap-4">
               {rest.map((img) => (

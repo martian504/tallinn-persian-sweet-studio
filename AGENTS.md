@@ -37,3 +37,4 @@ use the editor.
 - No cart, checkout or payment code. Why: the site is a showcase; orders are arranged by direct contact.
 - Order inquiries are saved by the `submitOrderInquiry` server function into `order_inquiries` (insert-only for visitors). Why: inquiries must never be readable from the browser.
 - The brand mark is rendered only by `src/components/site/Logo.tsx`. Why: swapping in the owner's logo file is a one-file change.
+- Product photos come only from the owner's uploads; a product with no photo renders the placeholder in `src/components/site/ProductPhoto.tsx`. Why: the owner forbids generated or stock product images.

@@ -1,15 +1,9 @@
 // The product catalogue. To add, remove or change a product, edit the list below:
 // every card and product page is built from it. Prices are in EUR.
 // Text is written as { en: "..." }; add `et` / `fa` next to it to translate.
+// Photographs: only the owner's own photos. Upload one with lovable-assets, import its
+// pointer here and add { url: photo.url, alt: { en: "..." } } to that product's `images`.
 import type { Localized } from "@/i18n";
-import barbari from "@/assets/products/barbari-bread.jpg.asset.json";
-import baklava from "@/assets/products/pistachio-baklava.jpg.asset.json";
-import carrotCake from "@/assets/products/carrot-cake.jpg.asset.json";
-import bibiCake from "@/assets/products/chocolate-bibi-cake.jpg.asset.json";
-import creamPuffs from "@/assets/products/noon-khamei.jpg.asset.json";
-import saffronCake from "@/assets/products/persian-love-cake.jpg.asset.json";
-import qottab from "@/assets/products/pistachio-ghotab.jpg.asset.json";
-import swissRoll from "@/assets/products/swiss-roll.jpg.asset.json";
 
 export const categories = [
   {
@@ -92,9 +86,7 @@ export const products: Product[] = [
     ],
     note: { en: "Special offer: one complimentary Qottab for every 6 pieces ordered." },
     allergens: [{ en: "Contains tree nuts (pistachio)" }],
-    images: [
-      { url: qottab.url, alt: { en: "Persian qottab pastries dusted with sugar and pistachio" } },
-    ],
+    images: [],
     featured: true,
   },
   {
@@ -112,7 +104,7 @@ export const products: Product[] = [
     flavor: [{ en: "Light" }, { en: "Creamy" }],
     sizes: [{ label: { en: "One piece" }, priceEur: 1, unit: { en: "per piece" } }],
     allergens: [],
-    images: [{ url: creamPuffs.url, alt: { en: "Large cream puffs on a ceramic stand" } }],
+    images: [],
   },
   {
     slug: "persian-baklava",
@@ -140,7 +132,7 @@ export const products: Product[] = [
       },
     ],
     allergens: [{ en: "Premium contains tree nuts (pistachio)" }],
-    images: [{ url: baklava.url, alt: { en: "Pieces of Persian baklava topped with pistachio" } }],
+    images: [],
     featured: true,
   },
   {
@@ -158,12 +150,7 @@ export const products: Product[] = [
     flavor: [{ en: "Floral" }, { en: "Warm" }, { en: "Nutty" }],
     sizes: [{ label: { en: "Whole cake" }, priceEur: 35, unit: { en: "per kg" } }],
     allergens: [{ en: "Contains tree nuts (pistachio)" }],
-    images: [
-      {
-        url: saffronCake.url,
-        alt: { en: "Saffron cake topped with crushed pistachio and rose petals" },
-      },
-    ],
+    images: [],
     featured: true,
   },
   {
@@ -184,7 +171,7 @@ export const products: Product[] = [
       { label: { en: "With cream cheese frosting" }, priceEur: 28, unit: { en: "per kg" } },
     ],
     allergens: [{ en: "Contains tree nuts (walnut)" }],
-    images: [{ url: carrotCake.url, alt: { en: "Carrot cake topped with walnuts" } }],
+    images: [],
   },
   {
     slug: "chocolate-bibi-cake",
@@ -197,7 +184,7 @@ export const products: Product[] = [
     flavor: [{ en: "Rich" }, { en: "Chocolate" }],
     sizes: [{ label: { en: "Whole cake" }, priceEur: 45, unit: { en: "per kg" } }],
     allergens: [],
-    images: [{ url: bibiCake.url, alt: { en: "Chocolate cake with piped chocolate cream" } }],
+    images: [],
     featured: true,
   },
   {
@@ -220,7 +207,7 @@ export const products: Product[] = [
     ],
     note: { en: "Custom fillings available on request." },
     allergens: [{ en: "Pistachio cream filling contains tree nuts" }],
-    images: [{ url: swissRoll.url, alt: { en: "Swiss roll topped with cream and pistachio" } }],
+    images: [],
   },
   {
     slug: "persian-barbari-bread",
@@ -242,7 +229,7 @@ export const products: Product[] = [
       { label: { en: "Dill & sunflower seeds" }, priceEur: 5 },
     ],
     allergens: [],
-    images: [{ url: barbari.url, alt: { en: "Persian barbari bread with sunflower seeds" } }],
+    images: [],
   },
 ];
 
@@ -252,9 +239,4 @@ export function getProduct(slug: string): Product | undefined {
 
 export function productsIn(category: CategoryId): Product[] {
   return products.filter((p) => p.category === category);
-}
-
-/** The lowest price of a product, used for "From €X" on cards. */
-export function lowestSize(product: Product): ProductSize {
-  return product.sizes.reduce((min, s) => (s.priceEur < min.priceEur ? s : min));
 }

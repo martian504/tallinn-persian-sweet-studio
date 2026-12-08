@@ -26,7 +26,7 @@ export function Header() {
 
   useEffect(() => setOpen(false), [pathname]);
 
-  // On the home page the header floats over the photograph until the visitor scrolls.
+  // On the home page the header floats over the opening section until the visitor scrolls.
   const overlay = pathname === "/" && !scrolled && !open;
 
   return (
@@ -34,17 +34,20 @@ export function Header() {
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-colors duration-500",
         overlay
-          ? "bg-transparent text-background"
+          ? "bg-transparent text-foreground"
           : "border-b border-border/70 bg-background/90 text-foreground backdrop-blur-md",
       )}
     >
-      <div className="mx-auto grid h-20 max-w-7xl grid-cols-[1fr_auto_1fr] items-center px-5 sm:px-8">
-        <nav className="hidden items-center gap-9 lg:flex" aria-label="Main">
+      <div className="mx-auto grid h-20 max-w-7xl grid-cols-[1fr_auto_1fr] items-center gap-x-4 px-5 sm:px-8">
+        <nav
+          className="hidden items-center gap-6 whitespace-nowrap lg:flex xl:gap-9"
+          aria-label="Main"
+        >
           {links.map((l) => (
             <Link
               key={l.to}
               to={l.to}
-              className="eyebrow link-underline pb-1"
+              className="eyebrow link-underline pb-1 leading-none lg:tracking-[0.2em] xl:tracking-[0.28em]"
               activeProps={{ className: "bg-[length:100%_1px]" }}
             >
               {l.label}
@@ -62,7 +65,7 @@ export function Header() {
         </button>
 
         <Link to="/" aria-label={`${site.name} — ${t.nav.home}`} className="justify-self-center">
-          <Logo className="[&>span:first-child]:text-xl sm:[&>span:first-child]:text-2xl" />
+          <Logo className="[&>span:first-child]:text-xl xl:[&>span:first-child]:text-2xl" />
         </Link>
 
         <div className="flex items-center justify-end gap-6">
@@ -70,11 +73,13 @@ export function Header() {
             href={site.instagramUrl}
             target="_blank"
             rel="noreferrer"
-            className="eyebrow inline-flex items-center gap-2"
+            className="group eyebrow inline-flex items-center gap-2 whitespace-nowrap leading-none"
             aria-label={`Instagram @${site.instagramHandle}`}
           >
             <Instagram className="size-[1.125rem]" aria-hidden />
-            <span className="link-underline hidden pb-1 sm:inline">@{site.instagramHandle}</span>
+            <span className="hidden border-b border-transparent pb-1 transition-colors group-hover:border-current sm:inline">
+              {site.instagramHandle}
+            </span>
           </a>
         </div>
       </div>
