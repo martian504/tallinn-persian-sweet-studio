@@ -87,9 +87,7 @@ function ProductPage() {
 
       <article className="mx-auto grid max-w-7xl gap-10 px-5 pb-20 pt-8 sm:px-8 lg:grid-cols-[1.05fr_1fr] lg:gap-20">
         <div className="space-y-4 lg:sticky lg:top-28 lg:self-start">
-          <div className="frame-ruled">
-            <ProductPhoto product={product} priority />
-          </div>
+          <ProductPhoto product={product} priority />
           {/* Extra photographs are shown whole, never cropped. */}
           {rest.length > 0 ? (
             <div className={rest.length > 1 ? "grid grid-cols-2 items-start gap-4" : undefined}>

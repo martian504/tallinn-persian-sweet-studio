@@ -268,18 +268,6 @@
   mask-position: center;
 }
 
-/* A fine ruled line set inside a picture, like the ruled borders of a Persian manuscript page */
-@utility frame-ruled {
-  position: relative;
-  &::after {
-    content: "";
-    position: absolute;
-    inset: 0.625rem;
-    pointer-events: none;
-    border: 1px solid color-mix(in oklab, var(--background) 70%, transparent);
-  }
-}
-
 /* A Persian pointed arch, for atmosphere pictures only (never the owner's product photographs) */
 @utility arch {
   mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 125' preserveAspectRatio='none'%3E%3Cpath d='M0 125V44C0 24 22 14 50 0 78 14 100 24 100 44V125Z'/%3E%3C/svg%3E");

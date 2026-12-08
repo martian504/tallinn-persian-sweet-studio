@@ -8,7 +8,7 @@ export function ProductCard({ product }: { product: Product }) {
   return (
     <article className="h-full">
       <Link to="/collection/$slug" params={{ slug: product.slug }} className="group block">
-        <div className="frame-ruled overflow-hidden bg-muted">
+        <div className="overflow-hidden bg-muted">
           <ProductPhoto
             product={product}
             className="transition-transform duration-[1400ms] ease-out group-hover:scale-[1.04] motion-reduce:transition-none"
