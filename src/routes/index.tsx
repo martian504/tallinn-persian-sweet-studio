@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
-import heroImage from "@/assets/persian-sweets-daylight.jpg.asset.json";
+import heroImage from "@/assets/persian-sweets-qottab.jpg.asset.json";
 import storyImage from "@/assets/story/persian-garden-miniature.jpg.asset.json";
 import { InstagramSection } from "@/components/site/InstagramSection";
 import { ProductCard } from "@/components/site/ProductCard";
