@@ -23,7 +23,7 @@ export const en = {
     heroIntro:
       "Handcrafted Persian sweets, inspired by tradition and made with a contemporary touch.",
     heroImageAlt:
-      "A hand-painted Persian plate of pistachio baklava on ivory linen with pistachios, saffron threads, tea and almond blossom, in soft daylight",
+      "A Persian miniature painting of a walled garden under a great golden sun, with a pool, musicians, blossom trees and cypresses inside a gold and lapis border",
     ingredients: ["Saffron", "Pistachio", "Rosewater"],
     featuredEyebrow: "The Collection",
     featuredTitle: "Signature Creations",
