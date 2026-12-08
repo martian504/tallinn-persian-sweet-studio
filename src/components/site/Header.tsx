@@ -9,6 +9,7 @@ import { Logo } from "./Logo";
 const links = [
   { to: "/collection", label: t.nav.collection },
   { to: "/story", label: t.nav.story },
+  { to: "/interest", label: t.nav.interest },
   { to: "/contact", label: t.nav.contact },
 ] as const;
 
@@ -40,7 +41,7 @@ export function Header() {
     >
       <div className="mx-auto grid h-20 max-w-7xl grid-cols-[1fr_auto_1fr] items-center gap-x-4 px-5 sm:px-8">
         <nav
-          className="hidden items-center gap-6 whitespace-nowrap lg:flex xl:gap-9"
+          className="hidden items-center gap-5 whitespace-nowrap lg:flex xl:gap-9"
           aria-label="Main"
         >
           {links.map((l) => (

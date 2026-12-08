@@ -22,6 +22,13 @@
       "when": 1796765235434,
       "tag": "0002_close_order_inquiries",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796765993897,
+      "tag": "0003_interest_research",
+      "breakpoints": true
     }
   ]
 }

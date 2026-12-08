@@ -34,7 +34,12 @@ use the editor.
 - Products live only in `src/content/products.ts`; cards and product pages render from that list. Why: the owner must be able to change the collection in one place.
 - All visible UI copy lives in `src/i18n/locales/en.ts` and product text uses `Localized` objects read with `loc()`. Why: Estonian and Persian are planned; components must not hard-code copy.
 - Brand and contact values live in `src/content/site.ts`. Why: one place to change handles and links.
-- No prices, sizes, availability, order buttons, forms, cart, checkout or payment code, and no price fields in product data; `src/test/catalogue.test.ts` enforces this. Why: the site is a portfolio of previous work, not an operating food business.
+- No prices, sizes, availability, order buttons, order forms, cart, checkout or payment code, and no price fields in product data; `src/test/catalogue.test.ts` enforces this. Why: the site is a portfolio of previous work, not an operating food business.
+- The one exception is the market research page (`/interest`, copy under `en.interest`): a wishlist, an optional survey that asks about a price range, and an optional consented email waitlist. It records interest only. Why: the owner is testing demand before deciding to register a business.
+- Research data is written only by server functions in `src/lib/interest.functions.ts` using the service-role client; no table has an anonymous policy. Why: visitors must never be able to read submissions or emails.
+- Results are read only through `src/lib/dashboard.functions.ts`, which checks `has_role(..., 'admin')` on every call; `/dashboard`'s route guard is not the security boundary. Why: the guard protects the page, not the data.
+- Sign-in is Lovable Auth, for the site administrator only; admin rights come from `user_roles`, granted by migration or an `invitations` row applied in the sign-in hook. Why: no visitor accounts, and nobody may promote themselves.
+- The retention period lives in `site.researchRetentionMonths`; `purgeExpiredResearchData` enforces it and the privacy policy prints it. Why: the stated period and the real deletion must not drift apart.
 - Instagram links go to the profile only (`site.instagramUrl`), never to a direct-message link. Why: Instagram is for following the brand, not for orders.
 - The brand mark is rendered only by `src/components/site/Logo.tsx`. Why: swapping in the owner's logo file is a one-file change.
 - Product photos come only from the owner's uploads; a product with no photo renders the placeholder in `src/components/site/ProductPhoto.tsx`. Why: the owner forbids generated or stock product images.

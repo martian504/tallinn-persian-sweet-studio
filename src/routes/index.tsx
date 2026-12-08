@@ -136,6 +136,18 @@ function Index() {
         </div>
       </section>
 
+      {/* Invitation to the market research page: interest only, never an order */}
+      <section className="mx-auto max-w-4xl px-5 py-20 text-center sm:px-8 sm:py-28">
+        <Reveal>
+          <SectionHeading eyebrow={h.interestEyebrow} title={t.interest.title}>
+            {t.interest.subtitle}
+          </SectionHeading>
+          <Button asChild size="lg" className="mt-10">
+            <Link to="/interest">{h.interestCta}</Link>
+          </Button>
+        </Reveal>
+      </section>
+
       <InstagramSection />
     </>
   );

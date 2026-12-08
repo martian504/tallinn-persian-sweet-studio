@@ -14,6 +14,78 @@ export type Database = {
   }
   public: {
     Tables: {
+      interest_page_visits: {
+        Row: {
+          created_at: string
+          id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+        }
+        Relationships: []
+      }
+      interest_submissions: {
+        Row: {
+          created_at: string
+          frequency: string | null
+          id: string
+          location: string | null
+          price_range: string | null
+          products: string[]
+          submission_key: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          frequency?: string | null
+          id?: string
+          location?: string | null
+          price_range?: string | null
+          products?: string[]
+          submission_key: string
+        }
+        Update: {
+          created_at?: string
+          frequency?: string | null
+          id?: string
+          location?: string | null
+          price_range?: string | null
+          products?: string[]
+          submission_key?: string
+        }
+        Relationships: []
+      }
+      invitations: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          used_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          email: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          used_at?: string | null
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          used_at?: string | null
+        }
+        Relationships: []
+      }
       order_inquiries: {
         Row: {
           contact: string | null
@@ -51,15 +123,71 @@ export type Database = {
         }
         Relationships: []
       }
+      user_roles: {
+        Row: {
+          created_at: string
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
+      waitlist_signups: {
+        Row: {
+          consent_given: boolean
+          consent_text: string
+          consented_at: string
+          created_at: string
+          email: string
+          id: string
+        }
+        ComputedFields: never
+        Insert: {
+          consent_given: boolean
+          consent_text: string
+          consented_at?: string
+          created_at?: string
+          email: string
+          id?: string
+        }
+        Update: {
+          consent_given?: boolean
+          consent_text?: string
+          consented_at?: string
+          created_at?: string
+          email?: string
+          id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -186,6 +314,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin"],
+    },
   },
 } as const

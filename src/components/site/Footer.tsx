@@ -1,10 +1,12 @@
 import { Link } from "@tanstack/react-router";
 import { Instagram } from "lucide-react";
 import { site } from "@/content/site";
+import { lovable } from "@/integrations/lovable-client";
 import { t } from "@/i18n";
 import { Logo } from "./Logo";
 
 export function Footer() {
+  const { data: session } = lovable.auth.useSession();
   return (
     <footer className="bg-chocolate text-cream">
       <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20">
@@ -26,6 +28,11 @@ export function Footer() {
               <li>
                 <Link to="/story" className="link-underline pb-0.5">
                   {t.nav.story}
+                </Link>
+              </li>
+              <li>
+                <Link to="/interest" className="link-underline pb-0.5">
+                  {t.interest.title}
                 </Link>
               </li>
               <li>
@@ -55,8 +62,22 @@ export function Footer() {
         </div>
         <div className="mt-14 border-t border-cream/15 pt-6 text-xs text-cream/55">
           <p className="max-w-2xl text-sm leading-relaxed text-cream/75">{t.footer.notice}</p>
-          <p className="mt-5">
-            © {new Date().getFullYear()} {site.name}. {t.footer.rights}
+          <p className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
+            <span>
+              © {new Date().getFullYear()} {site.name}. {t.footer.rights}
+            </span>
+            <Link to="/privacy" className="link-underline pb-0.5">
+              {t.footer.privacy}
+            </Link>
+            {session ? (
+              <Link to="/dashboard" className="link-underline pb-0.5">
+                {t.footer.dashboard}
+              </Link>
+            ) : (
+              <Link to="/sign-in" className="link-underline pb-0.5">
+                {t.footer.ownerSignIn}
+              </Link>
+            )}
           </p>
         </div>
       </div>
