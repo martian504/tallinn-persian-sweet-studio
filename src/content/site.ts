@@ -4,5 +4,6 @@ export const site = {
   name: "Sweet Tallinn",
   location: "Tallinn, Estonia",
   instagramHandle: "sweetallinn",
-  instagramUrl: "https://www.instagram.com/sweetallinn/",
+  // The owner's exact profile link (8 Dec 2026): keep it character for character.
+  instagramUrl: "https://www.instagram.com/sweetallinn?dmpr=dmV5enM0eWI1YWc2&utm_source=qr",
 };
