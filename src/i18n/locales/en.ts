@@ -25,7 +25,7 @@ export const en = {
     heroIntro:
       "Handcrafted Persian sweets, inspired by tradition and made with a contemporary touch.",
     heroImageAlt:
-      "A plate of Persian sweets with tea, saffron threads, pistachios and dried rose buds on ivory linen",
+      "Persian sweets on a cream cake stand with tea, saffron threads, pistachios and dried rose buds, in warm morning light",
     ingredients: ["Saffron", "Pistachio", "Rosewater"],
     featuredEyebrow: "The Collection",
     featuredTitle: "Our Bestsellers",
