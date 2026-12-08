@@ -1,6 +1,6 @@
 Owner's photographs still to add, asked for one at a time in this order (each waits on her upload):
 - [x] Biscoff Cake
-- [ ] Tiramisu
+- [x] Tiramisu
 - [ ] New York Cookies
 - [ ] Classic Cheesecake
 - [ ] Caramel Cheesecake
