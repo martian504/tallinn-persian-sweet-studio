@@ -16,6 +16,7 @@ import bibiLayers from "@/assets/products/bibi-cake-layers.jpg.asset.json";
 import swissBoxes from "@/assets/products/swiss-rolls-boxes.jpg.asset.json";
 import swissWhole from "@/assets/products/swiss-rolls-whole.jpg.asset.json";
 import swissStrawberry from "@/assets/products/swiss-rolls-strawberry.jpg.asset.json";
+import swissPistachio from "@/assets/products/swiss-rolls-pistachio.jpg.asset.json";
 import barbariStack from "@/assets/products/barbari-stack.jpg.asset.json";
 import barbariLoaf from "@/assets/products/barbari-loaf.jpg.asset.json";
 import barbariBeforeAfter from "@/assets/products/barbari-before-after.jpg.asset.json";
@@ -274,6 +275,10 @@ export const products: Product[] = [
       {
         url: swissStrawberry.url,
         alt: { en: "Swiss roll slices topped with cream and fresh strawberries" },
+      },
+      {
+        url: swissPistachio.url,
+        alt: { en: "Six Swiss roll slices topped with cream and crushed pistachio in a box, seen from above" },
       },
     ],
   },
