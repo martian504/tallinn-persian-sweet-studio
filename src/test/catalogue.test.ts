@@ -108,12 +108,11 @@ describe("market research page", () => {
 });
 
 describe("collection", () => {
-  it("keeps all twenty creations in their categories", () => {
-    expect(products).toHaveLength(20);
+  it("keeps all nineteen creations in their categories", () => {
+    expect(products).toHaveLength(19);
     expect(productsIn("cheesecakes").map((p) => p.slug)).toEqual([
       "pistachio-cheesecake",
       "san-sebastian-cheesecake",
-      "classic-cheesecake",
       "caramel-cheesecake",
       "oreo-cheesecake",
       "chocolate-cheesecake",

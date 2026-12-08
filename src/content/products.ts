@@ -371,15 +371,6 @@ export const products: Product[] = [
     ],
   },
   {
-    slug: "classic-cheesecake",
-    category: "cheesecakes",
-    name: { en: "Classic Cheesecake" },
-    story: [],
-    ingredients: [],
-    flavor: [],
-    images: [],
-  },
-  {
     slug: "caramel-cheesecake",
     category: "cheesecakes",
     name: { en: "Caramel Cheesecake" },
