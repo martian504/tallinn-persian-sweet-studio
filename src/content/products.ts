@@ -22,6 +22,9 @@ import pistachioCheesecake from "@/assets/products/pistachio-cheesecake.jpg.asse
 import sanSebastianSlice from "@/assets/products/san-sebastian-slice.jpg.asset.json";
 import sanSebastianSliced from "@/assets/products/san-sebastian-sliced.jpg.asset.json";
 import sanSebastianWhole from "@/assets/products/san-sebastian-whole.jpg.asset.json";
+import danishPastry from "@/assets/products/danish-pastry.jpg.asset.json";
+import danishPastryBox from "@/assets/products/danish-pastry-box.jpg.asset.json";
+import danishPastryTray from "@/assets/products/danish-pastry-tray.jpg.asset.json";
 import puffsBoxes from "@/assets/products/cream-puffs-boxes.jpg.asset.json";
 import puffsBowl from "@/assets/products/cream-puffs-bowl.jpg.asset.json";
 import puffsFilling from "@/assets/products/cream-puffs-filling.jpg.asset.json";
@@ -361,7 +364,20 @@ export const products: Product[] = [
     flavor: [],
     sizes: [{ label: { en: "Sold by weight" }, priceEur: 25, unit: { en: "per kg" } }],
     allergens: [],
-    images: [],
+    images: [
+      {
+        url: danishPastry.url,
+        alt: { en: "Glossy golden Danish pastries topped with sunflower seeds, one showing its cream filling" },
+      },
+      {
+        url: danishPastryTray.url,
+        alt: { en: "A tray of golden Danish pastries sprinkled with sunflower seeds" },
+      },
+      {
+        url: danishPastryBox.url,
+        alt: { en: "A white window box of cream-filled Danish pastries with a thank-you sticker" },
+      },
+    ],
   },
   {
     slug: "shirini-keshmeshi",
