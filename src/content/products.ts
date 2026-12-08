@@ -18,6 +18,7 @@ import swissStrawberry from "@/assets/products/swiss-rolls-strawberry.jpg.asset.
 import barbariStack from "@/assets/products/barbari-stack.jpg.asset.json";
 import barbariLoaf from "@/assets/products/barbari-loaf.jpg.asset.json";
 import barbariBeforeAfter from "@/assets/products/barbari-before-after.jpg.asset.json";
+import pistachioCheesecake from "@/assets/products/pistachio-cheesecake.jpg.asset.json";
 import puffsBoxes from "@/assets/products/cream-puffs-boxes.jpg.asset.json";
 import puffsBowl from "@/assets/products/cream-puffs-bowl.jpg.asset.json";
 import puffsFilling from "@/assets/products/cream-puffs-filling.jpg.asset.json";
@@ -374,7 +375,14 @@ export const products: Product[] = [
     flavor: [],
     sizes: [{ label: { en: "Whole cake" }, priceEur: 45 }],
     allergens: [],
-    images: [],
+    images: [
+      {
+        url: pistachioCheesecake.url,
+        alt: {
+          en: "Pistachio cheesecake topped with ground pistachio, a crumb edge and fresh raspberries",
+        },
+      },
+    ],
   },
   {
     slug: "san-sebastian-cheesecake",
