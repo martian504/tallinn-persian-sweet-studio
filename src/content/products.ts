@@ -15,6 +15,9 @@ import bibiLayers from "@/assets/products/bibi-cake-layers.jpg.asset.json";
 import swissBoxes from "@/assets/products/swiss-rolls-boxes.jpg.asset.json";
 import swissWhole from "@/assets/products/swiss-rolls-whole.jpg.asset.json";
 import swissStrawberry from "@/assets/products/swiss-rolls-strawberry.jpg.asset.json";
+import barbariStack from "@/assets/products/barbari-stack.jpg.asset.json";
+import barbariLoaf from "@/assets/products/barbari-loaf.jpg.asset.json";
+import barbariBeforeAfter from "@/assets/products/barbari-before-after.jpg.asset.json";
 import puffsBoxes from "@/assets/products/cream-puffs-boxes.jpg.asset.json";
 import puffsBowl from "@/assets/products/cream-puffs-bowl.jpg.asset.json";
 import puffsFilling from "@/assets/products/cream-puffs-filling.jpg.asset.json";
@@ -319,7 +322,20 @@ export const products: Product[] = [
       { label: { en: "Dill & sunflower seeds" }, priceEur: 5 },
     ],
     allergens: [],
-    images: [],
+    images: [
+      {
+        url: barbariStack.url,
+        alt: { en: "A stack of seeded barbari bread, cut to show the soft crumb" },
+      },
+      {
+        url: barbariLoaf.url,
+        alt: { en: "A long barbari loaf topped with seeds and dill" },
+      },
+      {
+        url: barbariBeforeAfter.url,
+        alt: { en: "Barbari bread before baking, topped with dill and seeds, and after baking" },
+      },
+    ],
   },
 ];
 
