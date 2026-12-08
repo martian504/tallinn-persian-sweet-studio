@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { Star8 } from "./Ornament";
 
 export function SectionHeading({
   eyebrow,
@@ -24,6 +25,7 @@ export function SectionHeading({
         className,
       )}
     >
+      {align === "center" ? <Star8 className="mb-6" /> : null}
       {eyebrow ? <p className="eyebrow text-primary">{eyebrow}</p> : null}
       <Tag
         className={cn(

@@ -54,7 +54,7 @@ export function Header() {
         "fixed inset-x-0 top-0 z-50 transition-colors duration-500",
         overlay
           ? "bg-transparent text-foreground"
-          : "border-b border-border/70 bg-background/90 text-foreground backdrop-blur-md",
+          : "border-b border-brass/30 bg-background/90 text-foreground backdrop-blur-md",
       )}
     >
       <div className="mx-auto grid h-20 max-w-7xl grid-cols-[1fr_auto_1fr] items-center gap-x-8 px-5 sm:px-8 xl:gap-x-14">

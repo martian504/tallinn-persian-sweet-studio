@@ -29,7 +29,7 @@ function CollectionPage() {
         <SectionHeading as="h1" eyebrow={t.collection.eyebrow} title={t.collection.title}>
           {t.collection.intro}
         </SectionHeading>
-        <nav aria-label="Categories" className="mt-12 border-y border-border">
+        <nav aria-label="Categories" className="mt-12 border-y border-brass/40">
           <ul className="flex flex-wrap items-center justify-center gap-x-8 gap-y-2 py-4">
             {categories.map((c) => (
               <li key={c.id}>
@@ -55,7 +55,7 @@ function CollectionPage() {
           >
             <Reveal className="flex flex-col gap-3 border-b border-border pb-8 md:flex-row md:items-end md:justify-between">
               <div>
-                <span className="font-display text-xl italic text-saffron">0{index + 1}</span>
+                <span className="font-display text-xl italic text-brass">0{index + 1}</span>
                 <h2 className="mt-1 text-4xl sm:text-5xl">{loc(c.name)}</h2>
               </div>
               <p className="max-w-sm text-muted-foreground md:text-right">{loc(c.intro)}</p>

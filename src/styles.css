@@ -36,6 +36,11 @@
   --color-saffron: var(--saffron);
   --color-chocolate: var(--chocolate);
   --color-cream: var(--cream);
+  --color-pomegranate: var(--pomegranate);
+  --color-brass: var(--brass);
+  --color-terracotta: var(--terracotta);
+  --color-sand: var(--sand);
+  --color-olive: var(--olive);
   --shadow-soft: var(--shadow-soft);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -81,16 +86,17 @@
 
 :root {
   --radius: 0.125rem;
-  /* Sweet Tallinn palette: ivory, cream, pistachio, olive, beige, saffron, chocolate */
-  --background: oklch(0.975 0.012 88);
+  /* Sweet Tallinn palette: aged ivory and sand grounds, pomegranate accent, pistachio and olive,
+     saffron and antique brass, terracotta, chocolate */
+  --background: oklch(0.968 0.018 86);
   --foreground: oklch(0.25 0.03 55);
   --card: oklch(0.987 0.008 88);
   --card-foreground: oklch(0.25 0.03 55);
   --popover: oklch(0.987 0.008 88);
   --popover-foreground: oklch(0.25 0.03 55);
-  --primary: oklch(0.36 0.045 120);
+  --primary: oklch(0.36 0.105 18);
   --primary-foreground: oklch(0.975 0.012 88);
-  --secondary: oklch(0.945 0.022 88);
+  --secondary: oklch(0.935 0.03 82);
   --secondary-foreground: oklch(0.25 0.03 55);
   --muted: oklch(0.925 0.022 80);
   --muted-foreground: oklch(0.45 0.03 60);
@@ -98,13 +104,18 @@
   --accent-foreground: oklch(0.3 0.045 120);
   --destructive: oklch(0.52 0.17 28);
   --destructive-foreground: oklch(0.975 0.012 88);
-  --border: oklch(0.87 0.02 82);
-  --input: oklch(0.82 0.022 82);
-  --ring: oklch(0.36 0.045 120);
+  --border: oklch(0.85 0.032 80);
+  --input: oklch(0.8 0.032 80);
+  --ring: oklch(0.36 0.105 18);
+  --pomegranate: oklch(0.36 0.105 18);
+  --brass: oklch(0.64 0.085 78);
+  --terracotta: oklch(0.6 0.1 45);
+  --sand: oklch(0.9 0.04 80);
+  --olive: oklch(0.36 0.045 120);
   --pistachio: oklch(0.74 0.06 125);
   --saffron: oklch(0.7 0.12 75);
   --chocolate: oklch(0.25 0.03 55);
-  --cream: oklch(0.945 0.022 88);
+  --cream: oklch(0.945 0.025 86);
   --shadow-soft: 0 24px 60px -30px color-mix(in oklab, var(--chocolate) 35%, transparent);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
@@ -169,6 +180,8 @@
     font-weight: 300;
     letter-spacing: 0.01em;
     -webkit-font-smoothing: antialiased;
+    /* A faint grain, like handmade paper or warm plaster */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.25 0 0 0 0 0.12 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
   h1,
@@ -222,4 +235,54 @@
   @media (prefers-reduced-motion: reduce) {
     animation: none;
   }
+}
+
+/*
+ * Persian motifs, used sparingly. Each is drawn with a mask so its colour comes from a token.
+ */
+
+/* Eight-pointed star tilework, very faint, behind the content of a band */
+@utility pattern-tile {
+  position: relative;
+  isolation: isolate;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-color: var(--pattern-color, var(--brass));
+    opacity: var(--pattern-opacity, 0.16);
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72' fill='none' stroke='black' stroke-width='1'%3E%3Cpath d='M36 14 42.4 20.6 51.6 20.4 51.4 29.6 58 36 51.4 42.4 51.6 51.6 42.4 51.4 36 58 29.6 51.4 20.4 51.6 20.6 42.4 14 36 20.6 29.6 20.4 20.4 29.6 20.6Z'/%3E%3Cpath d='M36 0V14M36 58V72M0 36H14M58 36H72M20.4 20.4 0 0M51.6 20.4 72 0M20.4 51.6 0 72M51.6 51.6 72 72'/%3E%3Ccircle cx='36' cy='36' r='5'/%3E%3C/svg%3E");
+    mask-size: 72px 72px;
+  }
+}
+
+/* A narrow tile frieze: a running line of small diamonds */
+@utility frieze {
+  height: 11px;
+  background-color: var(--brass);
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='11' viewBox='0 0 22 11' fill='none' stroke='black' stroke-width='1'%3E%3Cpath d='M11 1 15.5 5.5 11 10 6.5 5.5Z'/%3E%3Cpath d='M0 5.5H6.5M15.5 5.5H22'/%3E%3Ccircle cx='11' cy='5.5' r='1' fill='black' stroke='none'/%3E%3C/svg%3E");
+  mask-size: 22px 11px;
+  mask-repeat: repeat-x;
+  mask-position: center;
+}
+
+/* A fine ruled line set inside a picture, like the ruled borders of a Persian manuscript page */
+@utility frame-ruled {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0.625rem;
+    pointer-events: none;
+    border: 1px solid color-mix(in oklab, var(--background) 70%, transparent);
+  }
+}
+
+/* A Persian pointed arch, for atmosphere pictures only (never the owner's product photographs) */
+@utility arch {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 125' preserveAspectRatio='none'%3E%3Cpath d='M0 125V44C0 24 22 14 50 0 78 14 100 24 100 44V125Z'/%3E%3C/svg%3E");
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
 }

@@ -154,7 +154,7 @@ export function InterestForm() {
           role="status"
           className="mx-auto max-w-3xl border border-border bg-card px-6 py-14 text-center sm:px-14"
         >
-          <span className="mx-auto flex size-12 items-center justify-center rounded-full bg-accent text-primary">
+          <span className="mx-auto flex size-12 items-center justify-center rounded-full bg-accent text-olive">
             <Check className="size-5" aria-hidden />
           </span>
           <h2 className="mt-6 text-balance text-4xl sm:text-5xl">{i.successTitle}</h2>
@@ -299,7 +299,7 @@ function WaitlistForm() {
       <p className="mt-4 text-muted-foreground">{w.hint}</p>
 
       {mutation.isSuccess ? (
-        <p role="status" className="mt-8 flex items-start gap-3 text-lg text-primary">
+        <p role="status" className="mt-8 flex items-start gap-3 text-lg text-olive">
           <Check className="mt-1 size-5 shrink-0" aria-hidden />
           {w.success}
         </p>

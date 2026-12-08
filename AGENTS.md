@@ -43,3 +43,5 @@ use the editor.
 - Instagram links go to the profile only (`site.instagramUrl`), never to a direct-message link. Why: Instagram is for following the brand, not for orders.
 - The brand mark is rendered only by `src/components/site/Logo.tsx`. Why: swapping in the owner's logo file is a one-file change.
 - Product photos come only from the owner's uploads; a product with no photo renders the placeholder in `src/components/site/ProductPhoto.tsx`. Why: the owner forbids generated or stock product images.
+- Persian motifs (`pattern-tile`, `frieze`, `frame-ruled`, `arch`) are utilities in `src/styles.css` drawn with CSS masks, and the star divider lives in `src/components/site/Ornament.tsx`. Why: the motif colour comes from a token and the identity changes in one place.
+- `arch` is only for atmosphere pictures, never for the owner's product photographs. Why: her photos must not be cut into shapes.

@@ -33,7 +33,7 @@ function ContactPage() {
           {c.intro}
         </SectionHeading>
 
-        <div className="mt-12 bg-primary p-8 text-center text-primary-foreground sm:p-12">
+        <div className="pattern-tile mt-12 bg-primary p-8 text-center [--pattern-opacity:0.18] text-primary-foreground sm:p-12">
           <p className="eyebrow text-primary-foreground/70">{c.instagram}</p>
           <a
             href={site.instagramUrl}

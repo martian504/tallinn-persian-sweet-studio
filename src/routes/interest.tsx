@@ -36,7 +36,7 @@ function InterestPage() {
         </p>
         <aside
           aria-label={i.noticeLabel}
-          className="mx-auto mt-10 max-w-2xl border border-saffron/50 bg-card px-6 py-6 text-left sm:px-8"
+          className="mx-auto mt-10 max-w-2xl border border-brass/50 bg-card px-6 py-6 text-left sm:px-8"
         >
           <p className="eyebrow text-primary">{i.noticeLabel}</p>
           <p className="mt-3 leading-relaxed text-foreground/85">{i.notice}</p>

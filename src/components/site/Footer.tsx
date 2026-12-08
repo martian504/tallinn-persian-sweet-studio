@@ -8,7 +8,8 @@ import { Logo } from "./Logo";
 export function Footer() {
   const { data: session } = lovable.auth.useSession();
   return (
-    <footer className="bg-chocolate text-cream">
+    <footer className="pattern-tile bg-chocolate pt-5 text-cream [--pattern-opacity:0.07]">
+      <div aria-hidden className="frieze opacity-60" />
       <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20">
         <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
@@ -18,7 +19,7 @@ export function Footer() {
             </p>
           </div>
           <div>
-            <p className="eyebrow text-pistachio">{t.footer.explore}</p>
+            <p className="eyebrow text-brass">{t.footer.explore}</p>
             <ul className="mt-5 space-y-3 text-sm">
               <li>
                 <Link to="/collection" className="link-underline pb-0.5">
@@ -43,7 +44,7 @@ export function Footer() {
             </ul>
           </div>
           <div>
-            <p className="eyebrow text-pistachio">{t.footer.connect}</p>
+            <p className="eyebrow text-brass">{t.footer.connect}</p>
             <ul className="mt-5 space-y-3 text-sm">
               <li>
                 <a

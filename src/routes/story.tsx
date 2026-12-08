@@ -64,7 +64,7 @@ function StoryPage() {
               {opening}
             </p>
           </Reveal>
-          <div className="mt-10 space-y-7 border-l border-saffron/50 pl-6 sm:pl-8">
+          <div className="mt-10 space-y-7 border-l border-brass/60 pl-6 sm:pl-8">
             {paragraphs.map((p, i) => (
               <Reveal key={p} delay={i * 60}>
                 <p className="text-lg leading-relaxed text-foreground/80">{p}</p>
@@ -103,7 +103,7 @@ function StoryPage() {
                     loading="lazy"
                     width={1152}
                     height={1440}
-                    className="aspect-[4/5] w-full bg-muted object-cover"
+                    className="arch aspect-[4/5] w-full bg-muted object-cover"
                   />
                   <p className="mt-6 font-display text-3xl italic text-primary sm:text-4xl">
                     {item.name}
@@ -123,7 +123,7 @@ function StoryPage() {
           <div className="mt-6 divide-y divide-border">
             {s.craft.notes.map((note, i) => (
               <Reveal key={note.title} className="py-9 first:pt-0">
-                <span className="font-display text-xl italic text-saffron">0{i + 1}</span>
+                <span className="font-display text-xl italic text-brass">0{i + 1}</span>
                 <h2 className="mt-2 text-3xl sm:text-4xl">{note.title}</h2>
                 <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{note.body}</p>
               </Reveal>
@@ -152,7 +152,7 @@ function StoryPage() {
       </section>
 
       {/* Closing */}
-      <section className="bg-primary text-primary-foreground">
+      <section className="pattern-tile bg-primary text-primary-foreground [--pattern-opacity:0.18]">
         <div className="mx-auto max-w-3xl px-5 py-20 text-center sm:px-8 sm:py-28">
           <Reveal>
             <Ornament />
@@ -175,7 +175,7 @@ function StoryPage() {
         aria-labelledby="portfolio-note"
         className="mx-auto max-w-3xl px-5 py-20 sm:px-8 sm:py-28"
       >
-        <Reveal className="border border-border bg-card px-6 py-12 text-center sm:px-14 sm:py-16">
+        <Reveal className="border border-brass/40 bg-card px-6 py-12 text-center sm:px-14 sm:py-16">
           <Ornament className="text-foreground" />
           <h2 id="portfolio-note" className="mt-8 text-4xl sm:text-5xl">
             {s.note.title}

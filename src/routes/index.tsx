@@ -6,6 +6,7 @@ import { InstagramSection } from "@/components/site/InstagramSection";
 import { ProductCard } from "@/components/site/ProductCard";
 import { Reveal } from "@/components/site/Reveal";
 import { SectionHeading } from "@/components/site/SectionHeading";
+import { Star8 } from "@/components/site/Ornament";
 import { Button } from "@/components/ui/button";
 import { products } from "@/content/products";
 import { site } from "@/content/site";
@@ -76,8 +77,12 @@ function Index() {
       {/* Ingredients line */}
       <section className="border-b border-border">
         <ul className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-10 gap-y-3 px-5 py-8 sm:gap-x-20 sm:px-8">
-          {h.ingredients.map((name) => (
-            <li key={name} className="font-display text-2xl italic text-primary sm:text-3xl">
+          {h.ingredients.map((name, i) => (
+            <li
+              key={name}
+              className="flex items-center gap-x-10 font-display text-2xl italic text-primary sm:gap-x-20 sm:text-3xl"
+            >
+              {i > 0 ? <Star8 className="hidden sm:inline-flex" /> : null}
               {name}
             </li>
           ))}
@@ -109,7 +114,7 @@ function Index() {
       </section>
 
       {/* Story */}
-      <section className="bg-secondary">
+      <section className="pattern-tile bg-secondary">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-2 lg:gap-20">
           <Reveal>
             <img
