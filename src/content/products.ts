@@ -30,6 +30,8 @@ import puffsBoxes from "@/assets/products/cream-puffs-boxes.jpg.asset.json";
 import biscoff from "@/assets/products/biscoff-cake.jpg.asset.json";
 import biscoffRing from "@/assets/products/biscoff-cake-ring.jpg.asset.json";
 import tiramisu from "@/assets/products/tiramisu.jpg.asset.json";
+import nyCookies from "@/assets/products/new-york-cookies.jpg.asset.json";
+import nyCookiesTray from "@/assets/products/new-york-cookies-tray.jpg.asset.json";
 import puffsBowl from "@/assets/products/cream-puffs-bowl.jpg.asset.json";
 import puffsFilling from "@/assets/products/cream-puffs-filling.jpg.asset.json";
 import qottab from "@/assets/products/persian-qottab.jpg.asset.json";
@@ -452,7 +454,16 @@ export const products: Product[] = [
     story: [],
     ingredients: [],
     flavor: [],
-    images: [],
+    images: [
+      {
+        url: nyCookies.url,
+        alt: { en: "A red plate piled with cookies topped with chunks of chocolate" },
+      },
+      {
+        url: nyCookiesTray.url,
+        alt: { en: "Chocolate chunk cookies on baking paper, seen from above" },
+      },
+    ],
   },
 ];
 
