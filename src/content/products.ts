@@ -32,6 +32,9 @@ import biscoffRing from "@/assets/products/biscoff-cake-ring.jpg.asset.json";
 import tiramisu from "@/assets/products/tiramisu.jpg.asset.json";
 import nyCookies from "@/assets/products/new-york-cookies.jpg.asset.json";
 import nyCookiesTray from "@/assets/products/new-york-cookies-tray.jpg.asset.json";
+import caramelCheesecake from "@/assets/products/caramel-cheesecake.jpg.asset.json";
+import caramelCheesecakeCrumb from "@/assets/products/caramel-cheesecake-crumb.jpg.asset.json";
+import caramelCheesecakeSwirl from "@/assets/products/caramel-cheesecake-swirl.jpg.asset.json";
 import puffsBowl from "@/assets/products/cream-puffs-bowl.jpg.asset.json";
 import puffsFilling from "@/assets/products/cream-puffs-filling.jpg.asset.json";
 import qottab from "@/assets/products/persian-qottab.jpg.asset.json";
@@ -377,7 +380,20 @@ export const products: Product[] = [
     story: [],
     ingredients: [],
     flavor: [],
-    images: [],
+    images: [
+      {
+        url: caramelCheesecake.url,
+        alt: { en: "A caramel-topped cheesecake cut into slices on a wooden table, one slice on a plate" },
+      },
+      {
+        url: caramelCheesecakeCrumb.url,
+        alt: { en: "Caramel cheesecake slices seen from above, some topped with biscuit crumbs" },
+      },
+      {
+        url: caramelCheesecakeSwirl.url,
+        alt: { en: "Sliced caramel cheesecake in a round tray with caramel swirls and dark crumbs" },
+      },
+    ],
   },
   {
     slug: "oreo-cheesecake",
