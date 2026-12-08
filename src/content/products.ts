@@ -4,6 +4,9 @@
 // Photographs: only the owner's own photos. Upload one with lovable-assets, import its
 // pointer here and add { url: photo.url, alt: { en: "..." } } to that product's `images`.
 import type { Localized } from "@/i18n";
+import baklava from "@/assets/products/persian-baklava.jpg.asset.json";
+import baklavaBox from "@/assets/products/persian-baklava-box.jpg.asset.json";
+import baklavaPieces from "@/assets/products/persian-baklava-pieces.jpg.asset.json";
 import puffsBoxes from "@/assets/products/cream-puffs-boxes.jpg.asset.json";
 import puffsBowl from "@/assets/products/cream-puffs-bowl.jpg.asset.json";
 import puffsFilling from "@/assets/products/cream-puffs-filling.jpg.asset.json";
@@ -152,7 +155,24 @@ export const products: Product[] = [
       },
     ],
     allergens: [{ en: "Premium contains tree nuts (pistachio)" }],
-    images: [],
+    images: [
+      {
+        url: baklava.url,
+        alt: {
+          en: "A box of Persian coconut baklava squares topped with pistachio and rose petals",
+        },
+      },
+      {
+        url: baklavaBox.url,
+        alt: { en: "Persian coconut baklava in a Sweet Tallinn window box tied with gold ribbon" },
+      },
+      {
+        url: baklavaPieces.url,
+        alt: {
+          en: "Persian baklava before and after it is finished with pistachio and rose petals",
+        },
+      },
+    ],
     featured: true,
   },
   {
