@@ -426,15 +426,6 @@ export const products: Product[] = [
     ],
   },
   {
-    slug: "peanut-butter-cheesecake",
-    category: "cheesecakes",
-    name: { en: "Peanut Butter Cheesecake" },
-    story: [],
-    ingredients: [],
-    flavor: [],
-    images: [],
-  },
-  {
     slug: "biscoff-cake",
     category: "modern",
     name: { en: "Biscoff Cake" },
