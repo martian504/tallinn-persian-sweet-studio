@@ -12,6 +12,9 @@ import saffronCakeSide from "@/assets/products/saffron-pistachio-cake-side.jpg.a
 import carrotCake from "@/assets/products/carrot-walnut-cake.jpg.asset.json";
 import bibiTop from "@/assets/products/bibi-cake-top.jpg.asset.json";
 import bibiLayers from "@/assets/products/bibi-cake-layers.jpg.asset.json";
+import swissBoxes from "@/assets/products/swiss-rolls-boxes.jpg.asset.json";
+import swissWhole from "@/assets/products/swiss-rolls-whole.jpg.asset.json";
+import swissStrawberry from "@/assets/products/swiss-rolls-strawberry.jpg.asset.json";
 import puffsBoxes from "@/assets/products/cream-puffs-boxes.jpg.asset.json";
 import puffsBowl from "@/assets/products/cream-puffs-bowl.jpg.asset.json";
 import puffsFilling from "@/assets/products/cream-puffs-filling.jpg.asset.json";
@@ -279,7 +282,22 @@ export const products: Product[] = [
     ],
     note: { en: "Custom fillings available on request." },
     allergens: [{ en: "Pistachio cream filling contains tree nuts" }],
-    images: [],
+    images: [
+      {
+        url: swissBoxes.url,
+        alt: { en: "Two boxes of Swiss roll slices topped with cream and crushed pistachio" },
+      },
+      {
+        url: swissWhole.url,
+        alt: {
+          en: "A whole Swiss roll topped with cream, crushed pistachio and a cherry, held on a wooden board",
+        },
+      },
+      {
+        url: swissStrawberry.url,
+        alt: { en: "Swiss roll slices topped with cream and fresh strawberries" },
+      },
+    ],
   },
   {
     slug: "persian-barbari-bread",
