@@ -28,3 +28,12 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Products live only in `src/content/products.ts`; cards and product pages render from that list. Why: the owner must be able to change the menu in one place.
+- All visible UI copy lives in `src/i18n/locales/en.ts` and product text uses `Localized` objects read with `loc()`. Why: Estonian and Persian are planned; components must not hard-code copy.
+- Brand and contact values live in `src/content/site.ts`. Why: one place to change handles and links.
+- No cart, checkout or payment code. Why: the site is a showcase; orders are arranged by direct contact.
+- Order inquiries are saved by the `submitOrderInquiry` server function into `order_inquiries` (insert-only for visitors). Why: inquiries must never be readable from the browser.
+- The brand mark is rendered only by `src/components/site/Logo.tsx`. Why: swapping in the owner's logo file is a one-file change.

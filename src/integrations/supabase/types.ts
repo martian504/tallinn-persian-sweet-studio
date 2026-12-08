@@ -16,8 +16,9 @@ export type Database = {
     Tables: {
       order_inquiries: {
         Row: {
+          contact: string | null
           created_at: string
-          email: string
+          email: string | null
           id: string
           message: string | null
           name: string
@@ -27,8 +28,9 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          contact?: string | null
           created_at?: string
-          email: string
+          email?: string | null
           id?: string
           message?: string | null
           name: string
@@ -37,8 +39,9 @@ export type Database = {
           quantity?: string | null
         }
         Update: {
+          contact?: string | null
           created_at?: string
-          email?: string
+          email?: string | null
           id?: string
           message?: string | null
           name?: string

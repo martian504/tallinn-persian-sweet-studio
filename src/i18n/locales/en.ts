@@ -19,7 +19,6 @@ export const en = {
     requestOrder: "Request an Order",
     from: "From",
     followOnInstagram: "Follow on Instagram",
-    toBeAdded: "To be added",
   },
   home: {
     heroEyebrow: "Boutique Persian Pastry · Tallinn",
@@ -42,7 +41,7 @@ export const en = {
       { title: "Browse", body: "Look through the collection and choose what you would like." },
       {
         title: "Get in touch",
-        body: "Message us on Instagram or send a request through the order form.",
+        body: "Send us a direct message on Instagram, or a request through the order form.",
       },
       { title: "We confirm", body: "We reply personally to arrange the details of your order." },
     ],
@@ -54,6 +53,7 @@ export const en = {
     eyebrow: "The Menu",
     intro:
       "Traditional Persian sweets, baklava, cakes and seasonal creations — each made by hand, to order. Prices are in euros.",
+    emptyCategory: "Seasonal creations are announced on Instagram as they become available.",
     orderNote: "To order, message us on Instagram or send a request — there is no online checkout.",
   },
   product: {
@@ -105,26 +105,25 @@ export const en = {
   contact: {
     title: "Contact & Orders",
     metaDescription:
-      "Order handcrafted Persian sweets from Sweet Tallinn. Message us on Instagram, WhatsApp or email, or send an order inquiry.",
+      "Order handcrafted Persian sweets from Sweet Tallinn. Message us on Instagram or send an order inquiry.",
     eyebrow: "Contact & Orders",
     heading: "Let's arrange your order",
     intro:
-      "Every order is made by hand and arranged personally. Message us directly, or send a request with the form and we will be in touch.",
+      "Every order is made by hand and arranged personally. Send us a direct message on Instagram, or leave a request with the form and we will be in touch.",
     instagram: "Instagram",
-    whatsapp: "WhatsApp",
-    email: "Email",
+    instagramNote: "Send us a direct message — the quickest way to order.",
     location: "Location",
     formTitle: "Order inquiry",
     formNote: "This is a request, not a payment. No card details are needed.",
     fields: {
       name: "Your name",
-      email: "Email",
-      phone: "Phone or WhatsApp (optional)",
+      contact: "How can we reach you?",
+      contactPlaceholder: "Instagram name, phone or email",
       product: "Product",
       productPlaceholder: "Choose a product",
       productOther: "Something else / not sure yet",
       quantity: "Quantity",
-      quantityPlaceholder: "e.g. 2 boxes",
+      quantityPlaceholder: "e.g. 12 pieces, 1 kg",
       message: "Message",
       messagePlaceholder: "Preferred date, occasion, or any questions",
     },
