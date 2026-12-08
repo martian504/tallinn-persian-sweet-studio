@@ -41,6 +41,11 @@ export const categories = [
     intro: { en: "Whole cakes and rolls, made to order." },
   },
   {
+    id: "cheesecakes",
+    name: { en: "Cheesecakes" },
+    intro: { en: "Whole cheesecakes, made to order." },
+  },
+  {
     id: "bread",
     name: { en: "Persian Bread" },
     intro: { en: "Freshly baked barbari." },
@@ -67,9 +72,10 @@ export type Product = {
   slug: string;
   category: CategoryId;
   name: Localized;
-  short: Localized;
-  /** Weight or quantity line shown on the card. */
-  quantity: Localized;
+  /** One-line description. Leave out until the owner provides one. */
+  short?: Localized;
+  quantity?: Localized;
+  /** Story, ingredients, flavour and allergens stay empty until the owner provides them. */
   story: Localized[];
   ingredients: Localized[];
   flavor: Localized[];
@@ -336,6 +342,50 @@ export const products: Product[] = [
         alt: { en: "Barbari bread before baking, topped with dill and seeds, and after baking" },
       },
     ],
+  },
+  {
+    slug: "danish-pastry",
+    category: "traditional",
+    name: { en: "Danish Pastry" },
+    story: [],
+    ingredients: [],
+    flavor: [],
+    sizes: [{ label: { en: "Sold by weight" }, priceEur: 25, unit: { en: "per kg" } }],
+    allergens: [],
+    images: [],
+  },
+  {
+    slug: "shirini-keshmeshi",
+    category: "traditional",
+    name: { en: "Shirini Keshmeshi (Persian Raisin Cookies)" },
+    story: [],
+    ingredients: [],
+    flavor: [],
+    sizes: [{ label: { en: "Sold by weight" }, priceEur: 20, unit: { en: "per kg" } }],
+    allergens: [],
+    images: [],
+  },
+  {
+    slug: "pistachio-cheesecake",
+    category: "cheesecakes",
+    name: { en: "Pistachio Cheesecake" },
+    story: [],
+    ingredients: [],
+    flavor: [],
+    sizes: [{ label: { en: "Whole cake" }, priceEur: 45 }],
+    allergens: [],
+    images: [],
+  },
+  {
+    slug: "san-sebastian-cheesecake",
+    category: "cheesecakes",
+    name: { en: "San Sebastian Cheesecake" },
+    story: [],
+    ingredients: [],
+    flavor: [],
+    sizes: [{ label: { en: "Whole cake" }, priceEur: 40 }],
+    allergens: [],
+    images: [],
   },
 ];
 

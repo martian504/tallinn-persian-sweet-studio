@@ -19,7 +19,8 @@ export const Route = createFileRoute("/collection/$slug")({
       return { meta: [{ title: "Sweet Tallinn" }, { name: "robots", content: "noindex" }] };
     }
     const title = `${loc(loaderData.product.name)} — Sweet Tallinn`;
-    const description = loc(loaderData.product.short);
+    const { short } = loaderData.product;
+    const description = short ? loc(short) : t.product.metaFallback;
     return {
       meta: [
         { title },
@@ -108,7 +109,11 @@ function ProductPage() {
           <h1 className="mt-4 text-balance text-5xl leading-[1.05] sm:text-6xl">
             {loc(product.name)}
           </h1>
-          <p className="mt-5 text-lg leading-relaxed text-muted-foreground">{loc(product.short)}</p>
+          {product.short ? (
+            <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
+              {loc(product.short)}
+            </p>
+          ) : null}
 
           <div className="mt-8 flex flex-wrap gap-3">
             <Button asChild size="lg">
@@ -156,13 +161,15 @@ function ProductPage() {
               ) : null}
             </Detail>
 
-            <Detail title={t.product.story}>
-              <div className="space-y-4">
-                {product.story.map((p) => (
-                  <p key={loc(p)}>{loc(p)}</p>
-                ))}
-              </div>
-            </Detail>
+            {product.story.length > 0 ? (
+              <Detail title={t.product.story}>
+                <div className="space-y-4">
+                  {product.story.map((p) => (
+                    <p key={loc(p)}>{loc(p)}</p>
+                  ))}
+                </div>
+              </Detail>
+            ) : null}
 
             <Detail title={t.product.ingredients}>
               {product.ingredients.length > 0 ? (

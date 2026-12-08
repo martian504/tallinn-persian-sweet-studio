@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { categories, getProduct, products } from "@/content/products";
+import { categories, getProduct, products, productsIn } from "@/content/products";
 import { formatPrice } from "@/i18n";
 import { orderInquirySchema } from "@/lib/orders.schema";
 
@@ -29,6 +29,26 @@ describe("menu prices", () => {
     expect(price("carrot-walnut-cinnamon-cake", "With cream cheese")).toBe(28);
     expect(price("saffron-rosewater-pistachio-cake", "Whole")).toBe(35);
     expect(price("chocolate-bibi-cake", "Whole")).toBe(45);
+  });
+
+  it("lists the four products added in December 2026 in their categories", () => {
+    expect(price("pistachio-cheesecake", "Whole")).toBe(45);
+    expect(price("san-sebastian-cheesecake", "Whole")).toBe(40);
+    expect(price("danish-pastry", "Sold by weight")).toBe(25);
+    expect(price("shirini-keshmeshi", "Sold by weight")).toBe(20);
+    expect(getProduct("danish-pastry")?.sizes[0]?.unit?.en).toBe("per kg");
+    expect(getProduct("shirini-keshmeshi")?.sizes[0]?.unit?.en).toBe("per kg");
+    expect(productsIn("cheesecakes").map((p) => p.slug)).toEqual([
+      "pistachio-cheesecake",
+      "san-sebastian-cheesecake",
+    ]);
+    expect(productsIn("traditional").map((p) => p.slug)).toEqual([
+      "persian-qottab",
+      "large-cream-puffs",
+      "danish-pastry",
+      "shirini-keshmeshi",
+    ]);
+    expect(products).toHaveLength(12);
   });
 
   it("gives every product a unique address and a known category", () => {

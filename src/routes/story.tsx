@@ -1,10 +1,14 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import storyImage from "@/assets/story.jpg.asset.json";
+import saffronImage from "@/assets/story/saffron.jpg.asset.json";
+import pistachioImage from "@/assets/story/pistachio.jpg.asset.json";
+import rosewaterImage from "@/assets/story/rosewater.jpg.asset.json";
 import { InstagramSection } from "@/components/site/InstagramSection";
+import { Ornament } from "@/components/site/Ornament";
 import { Reveal } from "@/components/site/Reveal";
-import { SectionHeading } from "@/components/site/SectionHeading";
 import { Button } from "@/components/ui/button";
-import { t } from "@/i18n";
+import { getProduct } from "@/content/products";
+import { loc, t } from "@/i18n";
 
 const title = `${t.story.title} — Sweet Tallinn`;
 
@@ -22,54 +26,147 @@ export const Route = createFileRoute("/story")({
   component: StoryPage,
 });
 
+// Ingredient pictures, in the same order as t.story.ingredients.
+const ingredientImages = [saffronImage.url, pistachioImage.url, rosewaterImage.url];
+
 function StoryPage() {
   const s = t.story;
+  const [opening, ...paragraphs] = s.paragraphs;
+  // The sweets pictured here are the owner's own photograph, taken from the catalogue.
+  const sweet = getProduct("persian-qottab");
+  const sweetPhoto = sweet?.images[0];
+
   return (
     <div className="pt-20">
-      <header className="mx-auto max-w-4xl px-5 pb-14 pt-16 text-center sm:px-8 sm:pt-24">
-        <SectionHeading as="h1" eyebrow={s.eyebrow} title={s.heading} className="max-w-3xl" />
-        <p className="mx-auto mt-8 max-w-2xl font-display text-2xl italic leading-relaxed text-foreground/85 sm:text-3xl">
-          {s.lead}
-        </p>
+      <header className="mx-auto max-w-5xl px-5 pb-16 pt-16 text-center sm:px-8 sm:pb-20 sm:pt-24">
+        <p className="eyebrow text-primary">{s.eyebrow}</p>
+        <h1 className="mx-auto mt-6 max-w-4xl text-balance text-4xl leading-[1.1] sm:text-5xl lg:text-6xl">
+          {s.heading}
+        </h1>
+        <Ornament className="mt-10 text-foreground" />
       </header>
 
-      <div className="mx-auto grid max-w-7xl gap-12 px-5 pb-20 sm:px-8 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
+      {/* The founder's story */}
+      <section className="mx-auto grid max-w-7xl gap-12 px-5 pb-20 sm:px-8 sm:pb-28 lg:grid-cols-[1fr_1.05fr] lg:gap-20">
         <Reveal className="lg:sticky lg:top-28 lg:self-start">
           <img
             src={storyImage.url}
-            alt="Saffron, pistachios, rose petals and rosewater on linen"
+            alt={s.storyImageAlt}
             fetchPriority="high"
             width={1100}
             height={1375}
             className="aspect-[4/5] w-full object-cover shadow-soft"
           />
         </Reveal>
-        <div className="divide-y divide-border">
-          {s.sections.map((section, i) => (
-            <Reveal key={section.title} className="py-10 first:pt-0">
-              <span className="font-display text-xl italic text-saffron">0{i + 1}</span>
-              <h2 className="mt-2 text-3xl sm:text-4xl">{section.title}</h2>
-              <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{section.body}</p>
-            </Reveal>
-          ))}
+        <div className="lg:py-6">
+          <Reveal>
+            <p className="font-display text-3xl leading-snug text-foreground sm:text-4xl">
+              {opening}
+            </p>
+          </Reveal>
+          <div className="mt-10 space-y-7 border-l border-saffron/50 pl-6 sm:pl-8">
+            {paragraphs.map((p, i) => (
+              <Reveal key={p} delay={i * 60}>
+                <p className="text-lg leading-relaxed text-foreground/80">{p}</p>
+              </Reveal>
+            ))}
+          </div>
         </div>
-      </div>
+      </section>
 
-      <section className="bg-primary text-primary-foreground">
-        <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8">
-          <ul className="grid gap-12 text-center md:grid-cols-3">
-            {s.pillars.map((p) => (
-              <li key={p.name}>
-                <p className="font-display text-4xl italic sm:text-5xl">{p.name}</p>
-                <p className="eyebrow mt-4 text-primary-foreground/70">{p.note}</p>
+      {/* Heritage and its three ingredients */}
+      <section className="bg-secondary">
+        <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
+          <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+            <Reveal>
+              <p className="eyebrow text-primary">{s.heritage.eyebrow}</p>
+              <h2 className="mt-4 text-balance text-4xl leading-tight sm:text-5xl">
+                {s.heritage.title}
+              </h2>
+            </Reveal>
+            <Reveal delay={100} className="space-y-6">
+              {s.heritage.paragraphs.map((p) => (
+                <p key={p} className="text-lg leading-relaxed text-foreground/80">
+                  {p}
+                </p>
+              ))}
+            </Reveal>
+          </div>
+
+          <ul className="mt-16 grid gap-x-8 gap-y-14 sm:mt-20 md:grid-cols-3">
+            {s.ingredients.map((item, i) => (
+              <li key={item.name} className={i === 1 ? "md:mt-12" : undefined}>
+                <Reveal delay={i * 100}>
+                  <img
+                    src={ingredientImages[i]}
+                    alt={item.alt}
+                    loading="lazy"
+                    width={1152}
+                    height={1440}
+                    className="aspect-[4/5] w-full bg-muted object-cover"
+                  />
+                  <p className="mt-6 font-display text-3xl italic text-primary sm:text-4xl">
+                    {item.name}
+                  </p>
+                  <p className="mt-2 leading-relaxed text-muted-foreground">{item.body}</p>
+                </Reveal>
               </li>
             ))}
           </ul>
-          <div className="mt-14 text-center">
-            <Button asChild variant="cream" size="lg">
+        </div>
+      </section>
+
+      {/* Tradition and craft, beside one of the owner's own photographs */}
+      <section className="mx-auto grid max-w-7xl gap-12 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[1.05fr_1fr] lg:gap-20">
+        <div>
+          <p className="eyebrow text-primary">{s.craft.eyebrow}</p>
+          <div className="mt-6 divide-y divide-border">
+            {s.craft.notes.map((note, i) => (
+              <Reveal key={note.title} className="py-9 first:pt-0">
+                <span className="font-display text-xl italic text-saffron">0{i + 1}</span>
+                <h2 className="mt-2 text-3xl sm:text-4xl">{note.title}</h2>
+                <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{note.body}</p>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+        {sweet && sweetPhoto ? (
+          <Reveal className="lg:sticky lg:top-28 lg:self-start">
+            <figure>
+              <Link to="/collection/$slug" params={{ slug: sweet.slug }} className="block">
+                <img
+                  src={sweetPhoto.url}
+                  alt={loc(sweetPhoto.alt)}
+                  loading="lazy"
+                  width={1100}
+                  height={1375}
+                  className="aspect-[4/5] w-full bg-muted object-cover shadow-soft"
+                />
+              </Link>
+              <figcaption className="eyebrow mt-4 text-muted-foreground">
+                {loc(sweet.name)} · {s.craft.photoCaption}
+              </figcaption>
+            </figure>
+          </Reveal>
+        ) : null}
+      </section>
+
+      {/* Closing */}
+      <section className="bg-primary text-primary-foreground">
+        <div className="mx-auto max-w-3xl px-5 py-20 text-center sm:px-8 sm:py-28">
+          <Reveal>
+            <Ornament />
+            <h2 className="mt-8 text-4xl sm:text-5xl">{s.dream.title}</h2>
+            <p className="mt-8 text-lg leading-relaxed text-primary-foreground/85">
+              {s.dream.body}
+            </p>
+            <p className="mt-8 text-balance font-display text-3xl italic leading-snug sm:text-4xl">
+              {s.dream.closing}
+            </p>
+            <Button asChild variant="cream" size="lg" className="mt-12">
               <Link to="/collection">{s.cta}</Link>
             </Button>
-          </div>
+          </Reveal>
         </div>
       </section>
 

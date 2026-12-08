@@ -24,15 +24,17 @@ export const en = {
     heroTitle: "A Taste of Persian Heritage.",
     heroIntro:
       "Handcrafted Persian sweets, inspired by tradition and made with a contemporary touch.",
+    heroImageAlt:
+      "A plate of Persian sweets with tea, saffron threads, pistachios and dried rose buds on ivory linen",
     ingredients: ["Saffron", "Pistachio", "Rosewater"],
     featuredEyebrow: "The Collection",
     featuredTitle: "Our Bestsellers",
     featuredIntro: "Made by hand, in small batches, to order.",
     viewAll: "View the full collection",
     storyEyebrow: "Our Story",
-    storyTitle: "Persian flavours, made at home in Tallinn",
+    storyTitle: "Sweet Tallinn began with a longing for home",
     storyBody:
-      "Sweet Tallinn is a boutique home pastry brand. Every piece is shaped by hand, drawing on the Persian tradition of saffron, pistachio and rosewater, and finished with a quieter, contemporary touch.",
+      "What started as a way to feel closer to home became a little dream: to bring the authentic taste of Persian sweets into other people's homes.",
     storyLink: "Read our story",
     orderEyebrow: "How to order",
     orderTitle: "Made to order, arranged personally",
@@ -48,10 +50,10 @@ export const en = {
   collection: {
     title: "Our Collection",
     metaDescription:
-      "The Sweet Tallinn menu: traditional Persian sweets, baklava, cakes and seasonal creations, handcrafted to order in Tallinn. Prices in EUR.",
+      "The Sweet Tallinn menu: traditional Persian sweets, baklava, cakes, cheesecakes, bread and seasonal creations, handcrafted to order in Tallinn. Prices in EUR.",
     eyebrow: "The Menu",
     intro:
-      "Traditional Persian sweets, baklava, cakes and seasonal creations — each made by hand, to order. Prices are in euros.",
+      "Traditional Persian sweets, baklava, cakes, cheesecakes, bread and seasonal creations — each made by hand, to order. Prices are in euros.",
     emptyCategory: "Seasonal creations are announced on Instagram as they become available.",
     orderNote: "To order, message us on Instagram or send a request — there is no online checkout.",
   },
@@ -65,6 +67,7 @@ export const en = {
     allergensNote: "Please contact us for full allergen information before ordering.",
     storage: "Storage",
     photoSoon: "Photograph coming soon",
+    metaFallback: "Handcrafted by Sweet Tallinn in Tallinn, Estonia, and made to order.",
     back: "Back to the collection",
     more: "More from the collection",
     notFoundTitle: "We couldn't find that sweet",
@@ -73,33 +76,66 @@ export const en = {
   story: {
     title: "Our Story",
     metaDescription:
-      "The story of Sweet Tallinn: a boutique home pastry brand bringing Persian flavours and handmade craftsmanship to Tallinn, Estonia.",
+      "Every sweet has a story, and Sweet Tallinn began with a longing for home: Persian baking learned from a mother and grandmother, now made by hand in Tallinn, Estonia.",
     eyebrow: "Our Story",
-    heading: "Bringing Persian sweetness to Estonia",
-    lead: "Sweet Tallinn is a boutique home pastry brand in Tallinn, devoted to the sweets of Persia and the patience it takes to make them well.",
-    sections: [
+    heading: "Every sweet has a story, and Sweet Tallinn began with a longing for home.",
+    paragraphs: [
+      "Sweet Tallinn was born from the heart of a 26-year-old woman who recently made Tallinn, Estonia, her new home.",
+      "The art of baking was never just about recipes for her. It was something she grew up with, learning with love and passion from her mother and grandmother.",
+      "Every aroma, every ingredient and every traditional recipe carried memories of family, childhood and home.",
+      "Moving to a new country meant leaving many of those familiar moments behind. And somewhere between missing home and finding a new beginning, Sweet Tallinn was born.",
+      "What started as a way to feel closer to home became a little dream: to bring the authentic taste of Persian sweets into other people's homes.",
+    ],
+    storyImageAlt: "Saffron, pistachios, rose petals and rosewater on linen",
+    heritage: {
+      eyebrow: "Heritage",
+      title: "A Little Piece of Persian Heritage",
+      paragraphs: [
+        "Persian sweets are more than desserts. They are part of a rich culinary heritage, shaped by generations of tradition, hospitality and craftsmanship.",
+        "From the golden aroma of saffron and the delicate fragrance of rosewater to the richness of pistachios and carefully selected ingredients, every flavor tells a story.",
+        "At Sweet Tallinn, these traditions meet a contemporary touch, while keeping the soul of authentic Persian baking alive.",
+      ],
+    },
+    ingredients: [
       {
-        title: "A tradition of sweetness",
-        body: "In Persian homes, sweets are a language of welcome. They are set out with tea for guests, shared at celebrations and carried as gifts. The recipes are old, and they ask for time: dough rested, nuts ground fresh, syrups scented by hand.",
+        name: "Saffron",
+        body: "Saffron brings its golden colour and warm, honeyed depth.",
+        alt: "Saffron threads in a small brass bowl beside a glass of saffron infusion",
       },
       {
-        title: "Saffron, pistachio, rosewater",
-        body: "Three ingredients sit at the heart of Persian pastry. Saffron brings its golden colour and warm, honeyed depth. Pistachio gives richness and a soft green. Rosewater — golab — adds the floral note that makes a Persian sweet unmistakable.",
+        name: "Pistachio",
+        body: "Pistachio gives richness and a soft green.",
+        alt: "Shelled pistachios in a cream ceramic bowl",
       },
       {
-        title: "Made by hand, in small batches",
-        body: "Everything at Sweet Tallinn is made to order in a home kitchen. Each piece is shaped, filled and finished by hand, so every box is prepared for the person who asked for it.",
-      },
-      {
-        title: "A contemporary touch",
-        body: "Alongside traditional sweets, we make cakes and special creations that bring the same flavours into a more European form — a meeting of Persian heritage and Tallinn's quiet elegance.",
+        name: "Rosewater",
+        body: "Rosewater — golab — adds the floral note that makes a Persian sweet unmistakable.",
+        alt: "Dried rose buds and petals beside a small bottle of rosewater",
       },
     ],
-    pillars: [
-      { name: "Saffron", note: "Golden, warm, honeyed" },
-      { name: "Pistachio", note: "Rich, green, gently sweet" },
-      { name: "Rosewater", note: "Floral, delicate, fragrant" },
-    ],
+    craft: {
+      eyebrow: "Tradition & craft",
+      notes: [
+        {
+          title: "A tradition of sweetness",
+          body: "In Persian homes, sweets are a language of welcome. They are set out with tea for guests, shared at celebrations and carried as gifts. The recipes are old, and they ask for time: dough rested, nuts ground fresh, syrups scented by hand.",
+        },
+        {
+          title: "Made by hand, in small batches",
+          body: "Everything at Sweet Tallinn is made to order in a home kitchen. Each piece is shaped, filled and finished by hand, so every box is prepared for the person who asked for it.",
+        },
+        {
+          title: "A contemporary touch",
+          body: "Alongside traditional sweets, we make cakes and special creations that bring the same flavours into a more European form — a meeting of Persian heritage and Tallinn's quiet elegance.",
+        },
+      ],
+      photoCaption: "From the Sweet Tallinn kitchen",
+    },
+    dream: {
+      title: "Our Sweetest Dream",
+      body: "If one of our creations can bring a familiar taste, a beautiful memory or even a little feeling of home to someone's day, that is the most beautiful reward.",
+      closing: "Because sometimes, the taste of home is the most beautiful gift you can share.",
+    },
     cta: "See what we are making",
   },
   contact: {
