@@ -25,6 +25,8 @@ import sanSebastianWhole from "@/assets/products/san-sebastian-whole.jpg.asset.j
 import danishPastry from "@/assets/products/danish-pastry.jpg.asset.json";
 import danishPastryBox from "@/assets/products/danish-pastry-box.jpg.asset.json";
 import danishPastryTray from "@/assets/products/danish-pastry-tray.jpg.asset.json";
+import shiriniKeshmeshi from "@/assets/products/shirini-keshmeshi.jpg.asset.json";
+import shiriniKeshmeshiDough from "@/assets/products/shirini-keshmeshi-dough.jpg.asset.json";
 import puffsBoxes from "@/assets/products/cream-puffs-boxes.jpg.asset.json";
 import puffsBowl from "@/assets/products/cream-puffs-bowl.jpg.asset.json";
 import puffsFilling from "@/assets/products/cream-puffs-filling.jpg.asset.json";
@@ -388,7 +390,16 @@ export const products: Product[] = [
     flavor: [],
     sizes: [{ label: { en: "Sold by weight" }, priceEur: 20, unit: { en: "per kg" } }],
     allergens: [],
-    images: [],
+    images: [
+      {
+        url: shiriniKeshmeshi.url,
+        alt: { en: "A white plate of Persian raisin cookies on a red Persian carpet" },
+      },
+      {
+        url: shiriniKeshmeshiDough.url,
+        alt: { en: "Raisins folded into cookie dough above freshly baked Persian raisin cookies" },
+      },
+    ],
   },
   {
     slug: "pistachio-cheesecake",
