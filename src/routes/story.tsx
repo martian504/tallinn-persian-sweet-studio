@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import storyImage from "@/assets/story.jpg.asset.json";
+import storyImage from "@/assets/story/persian-garden-miniature.jpg.asset.json";
 import saffronImage from "@/assets/story/saffron.jpg.asset.json";
 import pistachioImage from "@/assets/story/pistachio.jpg.asset.json";
 import rosewaterImage from "@/assets/story/rosewater.jpg.asset.json";
@@ -53,9 +53,9 @@ function StoryPage() {
             src={storyImage.url}
             alt={s.storyImageAlt}
             fetchPriority="high"
-            width={1100}
-            height={1375}
-            className="aspect-[4/5] w-full object-cover shadow-soft"
+            width={720}
+            height={1280}
+            className="mx-auto block h-auto w-full max-w-sm shadow-soft lg:max-h-[calc(100vh-9rem)] lg:w-auto lg:max-w-md"
           />
         </Reveal>
         <div className="lg:py-6">

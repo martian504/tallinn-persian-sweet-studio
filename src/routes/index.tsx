@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import heroImage from "@/assets/persian-sweets-table.jpg.asset.json";
-import storyImage from "@/assets/story.jpg.asset.json";
+import storyImage from "@/assets/story/persian-garden-miniature.jpg.asset.json";
 import { InstagramSection } from "@/components/site/InstagramSection";
 import { ProductCard } from "@/components/site/ProductCard";
 import { Reveal } from "@/components/site/Reveal";
@@ -114,11 +114,11 @@ function Index() {
           <Reveal>
             <img
               src={storyImage.url}
-              alt="Saffron, pistachios, rose petals and rosewater on linen"
+              alt={t.story.storyImageAlt}
               loading="lazy"
-              width={1100}
-              height={1375}
-              className="aspect-[4/5] w-full object-cover shadow-soft"
+              width={720}
+              height={1280}
+              className="mx-auto block h-auto w-full max-w-sm shadow-soft lg:max-h-[calc(100vh-9rem)] lg:w-auto lg:max-w-md"
             />
           </Reveal>
           <Reveal delay={120}>

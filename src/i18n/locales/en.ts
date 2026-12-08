@@ -70,7 +70,8 @@ export const en = {
       "Moving to a new country meant leaving many of those familiar moments behind. And somewhere between missing home and finding a new beginning, Sweet Tallinn was born.",
       "What started as a way to feel closer to home became a little dream: to bring the authentic taste of Persian sweets into other people's homes.",
     ],
-    storyImageAlt: "Saffron, pistachios, rose petals and rosewater on linen",
+    storyImageAlt:
+      "A Persian miniature painting of a garden with musicians, a fountain, cypress trees and a blue-domed palace",
     heritage: {
       eyebrow: "Heritage",
       title: "A Little Piece of Persian Heritage",
