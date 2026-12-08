@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
-import heroImage from "@/assets/persian-sweets-qottab.jpg.asset.json";
+import heroImage from "@/assets/persian-sweets-collection.jpg.asset.json";
 import storyImage from "@/assets/story/persian-garden-miniature.jpg.asset.json";
 import { InstagramSection } from "@/components/site/InstagramSection";
 import { ProductCard } from "@/components/site/ProductCard";
@@ -40,8 +40,8 @@ function Index() {
               src={heroImage.url}
               alt={h.heroImageAlt}
               fetchPriority="high"
-              width={1792}
-              height={1008}
+              width={2064}
+              height={1152}
               className="animate-hero-fade aspect-[4/3] w-full object-cover object-[72%_center] sm:aspect-[16/9] lg:aspect-auto lg:h-full lg:object-[60%_center]"
             />
             {/* Keeps the headline readable where it sits over the photograph */}
