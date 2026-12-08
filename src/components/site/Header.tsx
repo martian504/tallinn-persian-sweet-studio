@@ -1,17 +1,35 @@
 import { Link, useLocation } from "@tanstack/react-router";
-import { Instagram, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { site } from "@/content/site";
 import { t } from "@/i18n";
 import { cn } from "@/lib/utils";
 import { Logo } from "./Logo";
 
-const links = [
+// The brand name sits in the exact centre, with two links on each side of it.
+const leftLinks = [
   { to: "/collection", label: t.nav.collection },
   { to: "/story", label: t.nav.story },
+] as const;
+const rightLinks = [
   { to: "/interest", label: t.nav.interest },
   { to: "/contact", label: t.nav.contact },
 ] as const;
+const links = [...leftLinks, ...rightLinks] as const;
+
+const navClass = "hidden items-center gap-8 whitespace-nowrap lg:flex xl:gap-12";
+
+function NavLink({ to, label }: { to: (typeof links)[number]["to"]; label: string }) {
+  return (
+    <Link
+      to={to}
+      className="eyebrow link-underline pb-1 leading-none lg:tracking-[0.2em] xl:tracking-[0.28em]"
+      activeProps={{ className: "bg-[length:100%_1px]" }}
+    >
+      {label}
+    </Link>
+  );
+}
 
 export function Header() {
   const { pathname } = useLocation();
@@ -39,50 +57,33 @@ export function Header() {
           : "border-b border-border/70 bg-background/90 text-foreground backdrop-blur-md",
       )}
     >
-      <div className="mx-auto grid h-20 max-w-7xl grid-cols-[1fr_auto_1fr] items-center gap-x-4 px-5 sm:px-8">
-        <nav
-          className="hidden items-center gap-5 whitespace-nowrap lg:flex xl:gap-9"
-          aria-label="Main"
-        >
-          {links.map((l) => (
-            <Link
-              key={l.to}
-              to={l.to}
-              className="eyebrow link-underline pb-1 leading-none lg:tracking-[0.2em] xl:tracking-[0.28em]"
-              activeProps={{ className: "bg-[length:100%_1px]" }}
-            >
-              {l.label}
-            </Link>
-          ))}
-        </nav>
-        <button
-          type="button"
-          className="-ml-2 inline-flex size-10 items-center justify-center lg:hidden"
-          aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
-          aria-expanded={open}
-          onClick={() => setOpen((v) => !v)}
-        >
-          {open ? <X className="size-5" /> : <Menu className="size-5" />}
-        </button>
+      <div className="mx-auto grid h-20 max-w-7xl grid-cols-[1fr_auto_1fr] items-center gap-x-8 px-5 sm:px-8 xl:gap-x-14">
+        <div className="flex items-center lg:justify-end">
+          <nav className={navClass} aria-label="Main">
+            {leftLinks.map((l) => (
+              <NavLink key={l.to} to={l.to} label={l.label} />
+            ))}
+          </nav>
+          <button
+            type="button"
+            className="-ml-2 inline-flex size-10 items-center justify-center lg:hidden"
+            aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
+            aria-expanded={open}
+            onClick={() => setOpen((v) => !v)}
+          >
+            {open ? <X className="size-5" /> : <Menu className="size-5" />}
+          </button>
+        </div>
 
         <Link to="/" aria-label={`${site.name} — ${t.nav.home}`} className="justify-self-center">
           <Logo className="[&>span:first-child]:text-xl xl:[&>span:first-child]:text-2xl" />
         </Link>
 
-        <div className="flex items-center justify-end gap-6">
-          <a
-            href={site.instagramUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="group eyebrow inline-flex items-center gap-2 whitespace-nowrap leading-none"
-            aria-label={`Instagram @${site.instagramHandle}`}
-          >
-            <Instagram className="size-[1.125rem]" aria-hidden />
-            <span className="hidden border-b border-transparent pb-1 transition-colors group-hover:border-current sm:inline">
-              {site.instagramHandle}
-            </span>
-          </a>
-        </div>
+        <nav className={navClass} aria-label="More">
+          {rightLinks.map((l) => (
+            <NavLink key={l.to} to={l.to} label={l.label} />
+          ))}
+        </nav>
       </div>
 
       {open ? (

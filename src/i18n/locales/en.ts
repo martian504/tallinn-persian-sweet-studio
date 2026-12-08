@@ -9,7 +9,7 @@ export const en = {
     collection: "Collection",
     story: "Our Story",
     contact: "Contact",
-    interest: "Have Your Say",
+    interest: "Discover & Vote",
     openMenu: "Open menu",
     closeMenu: "Close menu",
   },
