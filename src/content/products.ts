@@ -384,16 +384,16 @@ export const products: Product[] = [
     flavor: [],
     images: [
       {
-        url: caramelCheesecake.url,
-        alt: { en: "A caramel-topped cheesecake cut into slices on a wooden table, one slice on a plate" },
+        url: caramelCheesecakeSwirl.url,
+        alt: { en: "Sliced caramel cheesecake in a round tray with caramel swirls and dark crumbs" },
       },
       {
         url: caramelCheesecakeCrumb.url,
         alt: { en: "Caramel cheesecake slices seen from above, some topped with biscuit crumbs" },
       },
       {
-        url: caramelCheesecakeSwirl.url,
-        alt: { en: "Sliced caramel cheesecake in a round tray with caramel swirls and dark crumbs" },
+        url: caramelCheesecake.url,
+        alt: { en: "A caramel-topped cheesecake cut into slices on a wooden table, one slice on a plate" },
       },
     ],
   },
