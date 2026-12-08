@@ -2,7 +2,6 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import heroImage from "@/assets/persian-sweets-stand.jpg.asset.json";
 import storyImage from "@/assets/story.jpg.asset.json";
-import { LogoEmblem } from "@/components/site/Logo";
 import { InstagramSection } from "@/components/site/InstagramSection";
 import { ProductCard } from "@/components/site/ProductCard";
 import { Reveal } from "@/components/site/Reveal";
@@ -32,7 +31,7 @@ function Index() {
 
   return (
     <>
-      {/* Opening section: wide editorial photograph, with the owner's logo kept separate and unaltered */}
+      {/* Opening section: wide editorial photograph with the headline; no logo here (owner's request) */}
       <section className="bg-background pt-20 text-foreground">
         <div className="relative lg:flex lg:min-h-[calc(100svh-5rem)] lg:items-center">
           <div className="relative lg:absolute lg:inset-0">
@@ -49,15 +48,9 @@ function Index() {
               aria-hidden
               className="absolute inset-0 hidden bg-linear-to-r from-background/85 via-background/40 via-35% to-transparent to-60% lg:block"
             />
-            <div className="absolute bottom-0 left-1/2 w-28 -translate-x-1/2 translate-y-1/2 shadow-soft sm:w-32 lg:hidden">
-              <LogoEmblem />
-            </div>
           </div>
-          <div className="relative mx-auto w-full max-w-7xl px-5 pb-16 pt-24 sm:px-8 sm:pt-28 lg:py-16">
+          <div className="relative mx-auto w-full max-w-7xl px-5 py-14 sm:px-8 sm:py-16">
             <div className="mx-auto max-w-xl text-center lg:mx-0 lg:max-w-[22rem] lg:text-left xl:max-w-md">
-              <div className="mb-10 hidden w-28 shadow-soft lg:block xl:w-32">
-                <LogoEmblem />
-              </div>
               <p className="eyebrow text-primary">{h.heroEyebrow}</p>
               <h1 className="mt-6 text-balance text-5xl leading-[1.04] sm:text-6xl lg:text-5xl xl:text-6xl">
                 {h.heroTitle}

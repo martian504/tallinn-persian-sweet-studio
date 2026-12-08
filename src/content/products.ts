@@ -23,8 +23,6 @@ import sanSebastianSlice from "@/assets/products/san-sebastian-slice.jpg.asset.j
 import sanSebastianSliced from "@/assets/products/san-sebastian-sliced.jpg.asset.json";
 import sanSebastianWhole from "@/assets/products/san-sebastian-whole.jpg.asset.json";
 import danishPastry from "@/assets/products/danish-pastry.jpg.asset.json";
-import danishPastryBox from "@/assets/products/danish-pastry-box.jpg.asset.json";
-import danishPastryTray from "@/assets/products/danish-pastry-tray.jpg.asset.json";
 import shiriniKeshmeshi from "@/assets/products/shirini-keshmeshi.jpg.asset.json";
 import shiriniKeshmeshiDough from "@/assets/products/shirini-keshmeshi-dough.jpg.asset.json";
 import puffsBoxes from "@/assets/products/cream-puffs-boxes.jpg.asset.json";
@@ -370,14 +368,6 @@ export const products: Product[] = [
       {
         url: danishPastry.url,
         alt: { en: "Glossy golden Danish pastries topped with sunflower seeds, one showing its cream filling" },
-      },
-      {
-        url: danishPastryTray.url,
-        alt: { en: "A tray of golden Danish pastries sprinkled with sunflower seeds" },
-      },
-      {
-        url: danishPastryBox.url,
-        alt: { en: "A white window box of cream-filled Danish pastries with a thank-you sticker" },
       },
     ],
   },
