@@ -9,6 +9,7 @@ import baklavaBox from "@/assets/products/persian-baklava-box.jpg.asset.json";
 import baklavaPieces from "@/assets/products/persian-baklava-pieces.jpg.asset.json";
 import saffronCake from "@/assets/products/saffron-pistachio-cake.jpg.asset.json";
 import saffronCakeSide from "@/assets/products/saffron-pistachio-cake-side.jpg.asset.json";
+import carrotCake from "@/assets/products/carrot-walnut-cake.jpg.asset.json";
 import puffsBoxes from "@/assets/products/cream-puffs-boxes.jpg.asset.json";
 import puffsBowl from "@/assets/products/cream-puffs-bowl.jpg.asset.json";
 import puffsFilling from "@/assets/products/cream-puffs-filling.jpg.asset.json";
@@ -224,7 +225,12 @@ export const products: Product[] = [
       { label: { en: "With cream cheese frosting" }, priceEur: 28, unit: { en: "per kg" } },
     ],
     allergens: [{ en: "Contains tree nuts (walnut)" }],
-    images: [],
+    images: [
+      {
+        url: carrotCake.url,
+        alt: { en: "Carrot ring cake topped with caramelized raisins and walnuts" },
+      },
+    ],
   },
   {
     slug: "chocolate-bibi-cake",
