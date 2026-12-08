@@ -7,6 +7,8 @@ import type { Localized } from "@/i18n";
 import baklava from "@/assets/products/persian-baklava.jpg.asset.json";
 import baklavaBox from "@/assets/products/persian-baklava-box.jpg.asset.json";
 import baklavaPieces from "@/assets/products/persian-baklava-pieces.jpg.asset.json";
+import saffronCake from "@/assets/products/saffron-pistachio-cake.jpg.asset.json";
+import saffronCakeSide from "@/assets/products/saffron-pistachio-cake-side.jpg.asset.json";
 import puffsBoxes from "@/assets/products/cream-puffs-boxes.jpg.asset.json";
 import puffsBowl from "@/assets/products/cream-puffs-bowl.jpg.asset.json";
 import puffsFilling from "@/assets/products/cream-puffs-filling.jpg.asset.json";
@@ -190,7 +192,18 @@ export const products: Product[] = [
     flavor: [{ en: "Floral" }, { en: "Warm" }, { en: "Nutty" }],
     sizes: [{ label: { en: "Whole cake" }, priceEur: 35, unit: { en: "per kg" } }],
     allergens: [{ en: "Contains tree nuts (pistachio)" }],
-    images: [],
+    images: [
+      {
+        url: saffronCake.url,
+        alt: {
+          en: "Saffron ring cake seen from above, topped with ground pistachio and rose petals",
+        },
+      },
+      {
+        url: saffronCakeSide.url,
+        alt: { en: "Persian saffron, rosewater and pistachio ring cake on a gold cake board" },
+      },
+    ],
     featured: true,
   },
   {
