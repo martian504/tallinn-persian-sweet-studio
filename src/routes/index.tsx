@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
-import heroImage from "@/assets/persian-garden-sun.jpg.asset.json";
+import heroImage from "@/assets/persian-sweets-qottab.jpg.asset.json";
 import storyImage from "@/assets/story/persian-garden-miniature.jpg.asset.json";
 import { InstagramSection } from "@/components/site/InstagramSection";
 import { ProductCard } from "@/components/site/ProductCard";
@@ -32,17 +32,22 @@ function Index() {
 
   return (
     <>
-      {/* Opening section: the owner's painting beside the headline; no logo here (owner's request) */}
+      {/* Opening section: wide editorial photograph with the headline; no logo here (owner's request) */}
       <section className="bg-background pt-20 text-foreground">
         <div className="relative lg:flex lg:min-h-[calc(100svh-5rem)] lg:items-center">
-          <div className="relative lg:absolute lg:inset-y-0 lg:right-0 lg:w-[56%]">
+          <div className="relative lg:absolute lg:inset-0">
             <img
               src={heroImage.url}
               alt={h.heroImageAlt}
               fetchPriority="high"
-              width={1024}
-              height={1024}
-              className="animate-hero-fade mx-auto aspect-square w-full max-w-2xl object-cover lg:aspect-auto lg:h-full lg:max-w-none"
+              width={1792}
+              height={1008}
+              className="animate-hero-fade aspect-[4/3] w-full object-cover object-[72%_center] sm:aspect-[16/9] lg:aspect-auto lg:h-full lg:object-[60%_center]"
+            />
+            {/* Keeps the headline readable where it sits over the photograph */}
+            <div
+              aria-hidden
+              className="absolute inset-0 hidden bg-linear-to-r from-background/85 via-background/40 via-35% to-transparent to-60% lg:block"
             />
           </div>
           <div className="relative mx-auto w-full max-w-7xl px-5 py-14 sm:px-8 sm:py-16">
