@@ -170,6 +170,24 @@ function StoryPage() {
         </div>
       </section>
 
+      {/* The portfolio notice, in the owner's exact words */}
+      <section
+        aria-labelledby="portfolio-note"
+        className="mx-auto max-w-3xl px-5 py-20 sm:px-8 sm:py-28"
+      >
+        <Reveal className="border border-border bg-card px-6 py-12 text-center sm:px-14 sm:py-16">
+          <Ornament className="text-foreground" />
+          <h2 id="portfolio-note" className="mt-8 text-4xl sm:text-5xl">
+            {s.note.title}
+          </h2>
+          <div className="mt-8 space-y-5 text-lg leading-relaxed text-foreground/85">
+            {s.note.paragraphs.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+          </div>
+        </Reveal>
+      </section>
+
       <InstagramSection />
     </div>
   );

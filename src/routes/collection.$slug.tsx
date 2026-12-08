@@ -1,12 +1,11 @@
 import { createFileRoute, Link, notFound, type ErrorComponentProps } from "@tanstack/react-router";
-import { ArrowLeft, Instagram } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { ProductCard } from "@/components/site/ProductCard";
 import { ProductPhoto } from "@/components/site/ProductPhoto";
 import { Reveal } from "@/components/site/Reveal";
 import { Button } from "@/components/ui/button";
 import { categories, getProduct, products } from "@/content/products";
-import { site } from "@/content/site";
-import { formatPrice, loc, t } from "@/i18n";
+import { loc, t } from "@/i18n";
 
 export const Route = createFileRoute("/collection/$slug")({
   loader: ({ params }) => {
@@ -27,7 +26,7 @@ export const Route = createFileRoute("/collection/$slug")({
         { name: "description", content: description },
         { property: "og:title", content: title },
         { property: "og:description", content: description },
-        { property: "og:type", content: "product" },
+        { property: "og:type", content: "article" },
         { name: "twitter:card", content: "summary_large_image" },
       ],
     };
@@ -115,52 +114,7 @@ function ProductPage() {
             </p>
           ) : null}
 
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Button asChild size="lg">
-              <a href={site.instagramDmUrl} target="_blank" rel="noreferrer">
-                <Instagram aria-hidden />
-                {t.common.orderViaInstagram}
-              </a>
-            </Button>
-            <Button asChild variant="outline" size="lg">
-              <Link to="/contact" search={{ product: product.slug }}>
-                {t.common.requestOrder}
-              </Link>
-            </Button>
-          </div>
-
           <div className="mt-10">
-            <Detail title={t.product.sizes}>
-              <ul className="divide-y divide-border/70">
-                {product.sizes.map((s) => (
-                  <li
-                    key={loc(s.label)}
-                    className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-6 py-3"
-                  >
-                    <span className="min-w-0">{loc(s.label)}</span>
-                    <span className="shrink-0 font-display text-2xl">
-                      {s.from ? (
-                        <span className="mr-1 font-sans text-sm text-muted-foreground">
-                          {t.common.from.toLowerCase()}
-                        </span>
-                      ) : null}
-                      {formatPrice(s.priceEur)}
-                      {s.unit ? (
-                        <span className="ml-1.5 font-sans text-sm text-muted-foreground">
-                          {loc(s.unit)}
-                        </span>
-                      ) : null}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-              {product.note ? (
-                <p className="mt-4 border-l-2 border-saffron bg-secondary px-4 py-3 text-sm">
-                  {loc(product.note)}
-                </p>
-              ) : null}
-            </Detail>
-
             {product.story.length > 0 ? (
               <Detail title={t.product.story}>
                 <div className="space-y-4">
@@ -171,12 +125,11 @@ function ProductPage() {
               </Detail>
             ) : null}
 
-            <Detail title={t.product.ingredients}>
-              {product.ingredients.length > 0 ? (
+            {product.ingredients.length > 0 ? (
+              <Detail title={t.product.ingredients}>
                 <p>{product.ingredients.map(loc).join(" · ")}</p>
-              ) : null}
-              <p className="mt-2 text-sm text-muted-foreground">{t.product.ingredientsNote}</p>
-            </Detail>
+              </Detail>
+            ) : null}
 
             {product.flavor.length > 0 ? (
               <Detail title={t.product.flavor}>
@@ -193,22 +146,9 @@ function ProductPage() {
               </Detail>
             ) : null}
 
-            <Detail title={t.product.allergens}>
-              {product.allergens.length > 0 ? (
-                <ul className="space-y-1">
-                  {product.allergens.map((a) => (
-                    <li key={loc(a)}>{loc(a)}</li>
-                  ))}
-                </ul>
-              ) : null}
-              <p className="mt-2 text-sm text-muted-foreground">{t.product.allergensNote}</p>
-            </Detail>
-
-            {product.storage ? (
-              <Detail title={t.product.storage}>
-                <p>{loc(product.storage)}</p>
-              </Detail>
-            ) : null}
+            <p className="border-t border-border pt-7 text-sm leading-relaxed text-muted-foreground">
+              {t.footer.notice}
+            </p>
           </div>
         </div>
       </article>

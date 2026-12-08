@@ -1,22 +1,19 @@
 export const en = {
   meta: {
-    siteTitle: "Sweet Tallinn — Handcrafted Persian Sweets in Tallinn",
+    siteTitle: "Sweet Tallinn — A Portfolio of Persian Pastry",
     siteDescription:
-      "Sweet Tallinn is a boutique home pastry brand in Tallinn, Estonia, making handcrafted Persian sweets and desserts to order.",
+      "Sweet Tallinn is a personal creative project and portfolio from Tallinn, Estonia, showcasing Persian-inspired pastries and baking creations.",
   },
   nav: {
     home: "Home",
     collection: "Collection",
     story: "Our Story",
-    contact: "Contact & Orders",
+    contact: "Contact",
     openMenu: "Open menu",
     closeMenu: "Close menu",
   },
   common: {
     exploreCollection: "Explore Our Collection",
-    orderViaInstagram: "Order via Instagram",
-    requestOrder: "Request an Order",
-    from: "From",
     followOnInstagram: "Follow on Instagram",
   },
   home: {
@@ -25,58 +22,42 @@ export const en = {
     heroIntro:
       "Handcrafted Persian sweets, inspired by tradition and made with a contemporary touch.",
     heroImageAlt:
-      "Persian sweets on a cream cake stand with tea, saffron threads, pistachios and dried rose buds, in warm morning light",
+      "A pistachio-green ceramic plate of Persian sweets on a walnut table with pistachios, saffron threads, tea and dried rose buds, in warm morning light",
     ingredients: ["Saffron", "Pistachio", "Rosewater"],
     featuredEyebrow: "The Collection",
-    featuredTitle: "Our Bestsellers",
-    featuredIntro: "Made by hand, in small batches, to order.",
+    featuredTitle: "Signature Creations",
+    featuredIntro: "A selection of previous creations, each made by hand.",
     viewAll: "View the full collection",
     storyEyebrow: "Our Story",
     storyTitle: "Sweet Tallinn began with a longing for home",
     storyBody:
       "What started as a way to feel closer to home became a little dream: to bring the authentic taste of Persian sweets into other people's homes.",
     storyLink: "Read our story",
-    orderEyebrow: "How to order",
-    orderTitle: "Made to order, arranged personally",
-    orderSteps: [
-      { title: "Browse", body: "Look through the collection and choose what you would like." },
-      {
-        title: "Get in touch",
-        body: "Send us a direct message on Instagram, or a request through the order form.",
-      },
-      { title: "We confirm", body: "We reply personally to arrange the details of your order." },
-    ],
   },
   collection: {
     title: "Our Collection",
     metaDescription:
-      "The Sweet Tallinn menu: traditional Persian sweets, baklava, cakes, cheesecakes, bread and seasonal creations, handcrafted to order in Tallinn. Prices in EUR.",
-    eyebrow: "The Menu",
+      "The Sweet Tallinn portfolio: traditional Persian sweets, baklava, cakes, cheesecakes and bread — previous creations shown for inspiration.",
+    eyebrow: "The Portfolio",
     intro:
-      "Traditional Persian sweets, baklava, cakes, cheesecakes, bread and seasonal creations — each made by hand, to order. Prices are in euros.",
-    emptyCategory: "Seasonal creations are announced on Instagram as they become available.",
-    orderNote: "To order, message us on Instagram or send a request — there is no online checkout.",
+      "Traditional Persian sweets, baklava, cakes, cheesecakes and bread — a visual catalogue of previous creations, each made by hand.",
+    emptyCategory: "Seasonal creations are shared on Instagram.",
   },
   product: {
     story: "The story",
     ingredients: "Key ingredients",
-    ingredientsNote: "Full ingredient list available on request.",
     flavor: "Flavour profile",
-    sizes: "Sizes & prices",
-    allergens: "Allergen information",
-    allergensNote: "Please contact us for full allergen information before ordering.",
-    storage: "Storage",
     photoSoon: "Photograph coming soon",
-    metaFallback: "Handcrafted by Sweet Tallinn in Tallinn, Estonia, and made to order.",
+    metaFallback: "A previous creation from the Sweet Tallinn portfolio, made by hand in Tallinn, Estonia.",
     back: "Back to the collection",
     more: "More from the collection",
     notFoundTitle: "We couldn't find that sweet",
-    notFoundBody: "It may have left the collection. Have a look at what we are making now.",
+    notFoundBody: "Have a look at the rest of the collection.",
   },
   story: {
     title: "Our Story",
     metaDescription:
-      "Every sweet has a story, and Sweet Tallinn began with a longing for home: Persian baking learned from a mother and grandmother, now made by hand in Tallinn, Estonia.",
+      "Every sweet has a story, and Sweet Tallinn began with a longing for home: Persian baking learned from a mother and grandmother, and the story behind a creative portfolio in Tallinn, Estonia.",
     eyebrow: "Our Story",
     heading: "Every sweet has a story, and Sweet Tallinn began with a longing for home.",
     paragraphs: [
@@ -122,11 +103,11 @@ export const en = {
         },
         {
           title: "Made by hand, in small batches",
-          body: "Everything at Sweet Tallinn is made to order in a home kitchen. Each piece is shaped, filled and finished by hand, so every box is prepared for the person who asked for it.",
+          body: "Everything shown here was made in a home kitchen, in small batches. Each piece was shaped, filled and finished by hand.",
         },
         {
           title: "A contemporary touch",
-          body: "Alongside traditional sweets, we make cakes and special creations that bring the same flavours into a more European form — a meeting of Persian heritage and Tallinn's quiet elegance.",
+          body: "Alongside traditional sweets, the collection includes cakes and special creations that bring the same flavours into a more European form — a meeting of Persian heritage and Tallinn's quiet elegance.",
         },
       ],
       photoCaption: "From the Sweet Tallinn kitchen",
@@ -136,47 +117,40 @@ export const en = {
       body: "If one of our creations can bring a familiar taste, a beautiful memory or even a little feeling of home to someone's day, that is the most beautiful reward.",
       closing: "Because sometimes, the taste of home is the most beautiful gift you can share.",
     },
-    cta: "See what we are making",
+    cta: "See the collection",
+    // The owner's exact wording: do not edit without her say-so.
+    note: {
+      title: "A Note About Sweet Tallinn",
+      paragraphs: [
+        "Sweet Tallinn is currently presented as a personal creative project and portfolio, showcasing a collection of Persian-inspired pastries, baking creations and culinary artistry.",
+        "The products featured on this website represent examples of previous work and are displayed for inspiration and portfolio purposes only.",
+        "At this time, Sweet Tallinn is not operating as an active food business. No products are currently offered for sale, and this website does not accept orders or payments.",
+        "Thank you for visiting and being part of the Sweet Tallinn story.",
+      ],
+    },
   },
   contact: {
-    title: "Contact & Orders",
+    title: "Contact",
     metaDescription:
-      "Order handcrafted Persian sweets from Sweet Tallinn. Message us on Instagram or send an order inquiry.",
-    eyebrow: "Contact & Orders",
-    heading: "Let's arrange your order",
+      "Follow Sweet Tallinn on Instagram to see Persian-inspired pastries, baking creations and behind-the-scenes moments.",
+    eyebrow: "Contact",
+    heading: "Follow the Sweet Tallinn story",
     intro:
-      "Every order is made by hand and arranged personally. Send us a direct message on Instagram, or leave a request with the form and we will be in touch.",
+      "Sweet Tallinn shares its baking creations and creative work on Instagram. Follow along to see more of the portfolio.",
     instagram: "Instagram",
-    instagramNote: "Send us a direct message — the quickest way to order.",
+    instagramNote: "Baking creations, Persian flavours and behind-the-scenes moments.",
     location: "Location",
-    formTitle: "Order inquiry",
-    formNote: "This is a request, not a payment. No card details are needed.",
-    fields: {
-      name: "Your name",
-      contact: "How can we reach you?",
-      contactPlaceholder: "Instagram name, phone or email",
-      product: "Product",
-      productPlaceholder: "Choose a product",
-      productOther: "Something else / not sure yet",
-      quantity: "Quantity",
-      quantityPlaceholder: "e.g. 12 pieces, 1 kg",
-      message: "Message",
-      messagePlaceholder: "Preferred date, occasion, or any questions",
-    },
-    submit: "Send request",
-    sending: "Sending…",
-    successTitle: "Thank you — your request has been sent",
-    successBody: "We have received your inquiry and will reply to arrange the details.",
-    sendAnother: "Send another request",
-    error: "Your request could not be sent. Please try again, or message us on Instagram.",
   },
   instagram: {
     eyebrow: "Instagram",
     title: "From our kitchen",
-    body: "New sweets, behind the scenes and what is available to order.",
+    body: "Baking creations and behind-the-scenes moments.",
   },
   footer: {
-    tagline: "Handcrafted Persian sweets, made to order in Tallinn.",
+    tagline: "Persian-inspired pastry and baking creations from Tallinn.",
+    // The owner's exact wording: do not edit without her say-so.
+    notice:
+      "Sweet Tallinn is currently a creative portfolio and brand showcase. Products are displayed for portfolio purposes only and are not available for purchase.",
     explore: "Explore",
     connect: "Connect",
     rights: "All rights reserved.",

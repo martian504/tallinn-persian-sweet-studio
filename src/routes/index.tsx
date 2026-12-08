@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
-import heroImage from "@/assets/persian-sweets-stand.jpg.asset.json";
+import heroImage from "@/assets/persian-sweets-table.jpg.asset.json";
 import storyImage from "@/assets/story.jpg.asset.json";
 import { InstagramSection } from "@/components/site/InstagramSection";
 import { ProductCard } from "@/components/site/ProductCard";
@@ -133,29 +133,6 @@ function Index() {
               <ArrowRight className="size-3.5" aria-hidden />
             </Link>
           </Reveal>
-        </div>
-      </section>
-
-      {/* How to order */}
-      <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
-        <Reveal>
-          <SectionHeading eyebrow={h.orderEyebrow} title={h.orderTitle} />
-        </Reveal>
-        <ol className="mt-14 grid gap-10 md:grid-cols-3 md:gap-0 md:divide-x md:divide-border">
-          {h.orderSteps.map((step, i) => (
-            <li key={step.title} className="md:px-10">
-              <Reveal delay={i * 100}>
-                <span className="font-display text-5xl italic text-saffron">0{i + 1}</span>
-                <h3 className="mt-4 text-2xl">{step.title}</h3>
-                <p className="mt-3 leading-relaxed text-muted-foreground">{step.body}</p>
-              </Reveal>
-            </li>
-          ))}
-        </ol>
-        <div className="mt-14 text-center">
-          <Button asChild size="lg">
-            <Link to="/contact">{t.common.requestOrder}</Link>
-          </Button>
         </div>
       </section>
 

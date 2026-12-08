@@ -27,12 +27,3 @@ export type Localized = { en: string; et?: string; fa?: string };
 export function loc(value: Localized): string {
   return value[currentLocale] ?? value.en;
 }
-
-/** Prices are always shown in EUR. */
-export function formatPrice(amountEur: number): string {
-  return new Intl.NumberFormat("en-IE", {
-    style: "currency",
-    currency: "EUR",
-    minimumFractionDigits: Number.isInteger(amountEur) ? 0 : 2,
-  }).format(amountEur);
-}

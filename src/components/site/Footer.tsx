@@ -54,7 +54,10 @@ export function Footer() {
           </div>
         </div>
         <div className="mt-14 border-t border-cream/15 pt-6 text-xs text-cream/55">
-          © {new Date().getFullYear()} {site.name}. {t.footer.rights}
+          <p className="max-w-2xl text-sm leading-relaxed text-cream/75">{t.footer.notice}</p>
+          <p className="mt-5">
+            © {new Date().getFullYear()} {site.name}. {t.footer.rights}
+          </p>
         </div>
       </div>
     </footer>

@@ -31,10 +31,10 @@ use the editor.
 
 ## Project rules
 
-- Products live only in `src/content/products.ts`; cards and product pages render from that list. Why: the owner must be able to change the menu in one place.
+- Products live only in `src/content/products.ts`; cards and product pages render from that list. Why: the owner must be able to change the collection in one place.
 - All visible UI copy lives in `src/i18n/locales/en.ts` and product text uses `Localized` objects read with `loc()`. Why: Estonian and Persian are planned; components must not hard-code copy.
 - Brand and contact values live in `src/content/site.ts`. Why: one place to change handles and links.
-- No cart, checkout or payment code. Why: the site is a showcase; orders are arranged by direct contact.
-- Order inquiries are saved by the `submitOrderInquiry` server function into `order_inquiries` (insert-only for visitors). Why: inquiries must never be readable from the browser.
+- No prices, sizes, availability, order buttons, forms, cart, checkout or payment code, and no price fields in product data; `src/test/catalogue.test.ts` enforces this. Why: the site is a portfolio of previous work, not an operating food business.
+- Instagram links go to the profile only (`site.instagramUrl`), never to a direct-message link. Why: Instagram is for following the brand, not for orders.
 - The brand mark is rendered only by `src/components/site/Logo.tsx`. Why: swapping in the owner's logo file is a one-file change.
 - Product photos come only from the owner's uploads; a product with no photo renders the placeholder in `src/components/site/ProductPhoto.tsx`. Why: the owner forbids generated or stock product images.

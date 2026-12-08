@@ -86,7 +86,7 @@ function CollectionPage() {
       })}
 
       <p className="mx-auto max-w-2xl px-5 pb-24 pt-6 text-center text-sm text-muted-foreground sm:px-8">
-        {t.collection.orderNote}
+        {t.footer.notice}
       </p>
     </div>
   );

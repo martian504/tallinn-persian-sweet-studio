@@ -15,6 +15,13 @@
       "when": 1796758694432,
       "tag": "0001_order_inquiries_contact_field",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796765235434,
+      "tag": "0002_close_order_inquiries",
+      "breakpoints": true
     }
   ]
 }
