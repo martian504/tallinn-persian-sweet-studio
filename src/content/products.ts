@@ -10,6 +10,8 @@ import baklavaPieces from "@/assets/products/persian-baklava-pieces.jpg.asset.js
 import saffronCake from "@/assets/products/saffron-pistachio-cake.jpg.asset.json";
 import saffronCakeSide from "@/assets/products/saffron-pistachio-cake-side.jpg.asset.json";
 import carrotCake from "@/assets/products/carrot-walnut-cake.jpg.asset.json";
+import bibiTop from "@/assets/products/bibi-cake-top.jpg.asset.json";
+import bibiLayers from "@/assets/products/bibi-cake-layers.jpg.asset.json";
 import puffsBoxes from "@/assets/products/cream-puffs-boxes.jpg.asset.json";
 import puffsBowl from "@/assets/products/cream-puffs-bowl.jpg.asset.json";
 import puffsFilling from "@/assets/products/cream-puffs-filling.jpg.asset.json";
@@ -243,7 +245,18 @@ export const products: Product[] = [
     flavor: [{ en: "Rich" }, { en: "Chocolate" }],
     sizes: [{ label: { en: "Whole cake" }, priceEur: 45, unit: { en: "per kg" } }],
     allergens: [],
-    images: [],
+    images: [
+      {
+        url: bibiTop.url,
+        alt: {
+          en: "Chocolate Bibi cake seen from above, covered in chocolate crumbs with two piped lines of chocolate cream",
+        },
+      },
+      {
+        url: bibiLayers.url,
+        alt: { en: "Chocolate Bibi cake cut open to show its layers of sponge and chocolate cream" },
+      },
+    ],
     featured: true,
   },
   {
