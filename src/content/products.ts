@@ -4,6 +4,8 @@
 // Photographs: only the owner's own photos. Upload one with lovable-assets, import its
 // pointer here and add { url: photo.url, alt: { en: "..." } } to that product's `images`.
 import type { Localized } from "@/i18n";
+import qottab from "@/assets/products/persian-qottab.jpg.asset.json";
+import qottabCollage from "@/assets/products/persian-qottab-collage.jpg.asset.json";
 
 export const categories = [
   {
@@ -86,7 +88,18 @@ export const products: Product[] = [
     ],
     note: { en: "Special offer: one complimentary Qottab for every 6 pieces ordered." },
     allergens: [{ en: "Contains tree nuts (pistachio)" }],
-    images: [],
+    images: [
+      {
+        url: qottab.url,
+        alt: {
+          en: "Persian qottab dusted with sugar and rose petals, two broken open to show the pistachio filling",
+        },
+      },
+      {
+        url: qottabCollage.url,
+        alt: { en: "Sweet Tallinn pistachio qottab, close up and served in a blue bowl" },
+      },
+    ],
     featured: true,
   },
   {

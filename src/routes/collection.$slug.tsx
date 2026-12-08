@@ -88,17 +88,16 @@ function ProductPage() {
       <article className="mx-auto grid max-w-7xl gap-10 px-5 pb-20 pt-8 sm:px-8 lg:grid-cols-[1.05fr_1fr] lg:gap-20">
         <div className="space-y-4 lg:sticky lg:top-28 lg:self-start">
           <ProductPhoto product={product} priority />
+          {/* Extra photographs are shown whole, never cropped. */}
           {rest.length > 0 ? (
-            <div className="grid grid-cols-2 gap-4">
+            <div className={rest.length > 1 ? "grid grid-cols-2 items-start gap-4" : undefined}>
               {rest.map((img) => (
                 <img
                   key={img.url}
                   src={img.url}
                   alt={loc(img.alt)}
                   loading="lazy"
-                  width={1100}
-                  height={1375}
-                  className="aspect-[4/5] w-full bg-muted object-cover"
+                  className="h-auto w-full bg-muted"
                 />
               ))}
             </div>
