@@ -27,6 +27,8 @@ import danishPastry from "@/assets/products/danish-pastry.jpg.asset.json";
 import shiriniKeshmeshi from "@/assets/products/shirini-keshmeshi.jpg.asset.json";
 import shiriniKeshmeshiDough from "@/assets/products/shirini-keshmeshi-dough.jpg.asset.json";
 import puffsBoxes from "@/assets/products/cream-puffs-boxes.jpg.asset.json";
+import biscoff from "@/assets/products/biscoff-cake.jpg.asset.json";
+import biscoffRing from "@/assets/products/biscoff-cake-ring.jpg.asset.json";
 import puffsBowl from "@/assets/products/cream-puffs-bowl.jpg.asset.json";
 import puffsFilling from "@/assets/products/cream-puffs-filling.jpg.asset.json";
 import qottab from "@/assets/products/persian-qottab.jpg.asset.json";
@@ -417,7 +419,16 @@ export const products: Product[] = [
     story: [],
     ingredients: [],
     flavor: [],
-    images: [],
+    images: [
+      {
+        url: biscoff.url,
+        alt: { en: "Layers of dark biscuit and cream topped with a strawberry and biscuit crumbs" },
+      },
+      {
+        url: biscoffRing.url,
+        alt: { en: "A ring-shaped cake seen from above, decorated with strawberries, biscuits and chocolate" },
+      },
+    ],
   },
   {
     slug: "tiramisu",
