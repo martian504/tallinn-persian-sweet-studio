@@ -86,7 +86,12 @@ export type Product = {
   allergens: Localized[];
   storage?: Localized;
   /** First image is the main photograph. */
-  images: { url: string; alt: Localized }[];
+  images: {
+    url: string;
+    alt: Localized;
+    /** Which side to keep when the main photograph is trimmed to the tall frame. Default: centre. */
+    keep?: "left" | "right";
+  }[];
   featured?: boolean;
 };
 
@@ -378,6 +383,7 @@ export const products: Product[] = [
     images: [
       {
         url: pistachioCheesecake.url,
+        keep: "left",
         alt: {
           en: "Pistachio cheesecake topped with ground pistachio, a crumb edge and fresh raspberries",
         },

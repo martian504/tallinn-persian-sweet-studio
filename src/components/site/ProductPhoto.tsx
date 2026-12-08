@@ -37,7 +37,12 @@ export function ProductPhoto({
       fetchPriority={priority ? "high" : undefined}
       width={1100}
       height={1375}
-      className={cn("aspect-[4/5] w-full bg-muted object-cover", className)}
+      className={cn(
+        "aspect-[4/5] w-full bg-muted object-cover",
+        image.keep === "left" && "object-left",
+        image.keep === "right" && "object-right",
+        className,
+      )}
     />
   );
 }
