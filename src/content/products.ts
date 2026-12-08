@@ -36,6 +36,7 @@ import caramelCheesecake from "@/assets/products/caramel-cheesecake.jpg.asset.js
 import caramelCheesecakeCrumb from "@/assets/products/caramel-cheesecake-crumb.jpg.asset.json";
 import caramelCheesecakeSwirl from "@/assets/products/caramel-cheesecake-swirl.jpg.asset.json";
 import oreoCheesecake from "@/assets/products/oreo-cheesecake.jpg.asset.json";
+import chocolateCheesecake from "@/assets/products/chocolate-cheesecake.jpg.asset.json";
 import puffsBowl from "@/assets/products/cream-puffs-bowl.jpg.asset.json";
 import puffsFilling from "@/assets/products/cream-puffs-filling.jpg.asset.json";
 import qottab from "@/assets/products/persian-qottab.jpg.asset.json";
@@ -417,7 +418,12 @@ export const products: Product[] = [
     story: [],
     ingredients: [],
     flavor: [],
-    images: [],
+    images: [
+      {
+        url: chocolateCheesecake.url,
+        alt: { en: "A sliced chocolate cheesecake seen from above, some slices topped with chocolate pearls and crumbs" },
+      },
+    ],
   },
   {
     slug: "peanut-butter-cheesecake",
