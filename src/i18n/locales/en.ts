@@ -12,6 +12,21 @@ export const en = {
     interest: "Discover & Vote",
     openMenu: "Open menu",
     closeMenu: "Close menu",
+    main: "Main",
+    more: "More",
+    mobile: "Menu",
+    language: "Language",
+  },
+  brand: {
+    tagline: "Pastry · Tallinn",
+  },
+  errors: {
+    notFoundTitle: "Page not found",
+    notFoundBody: "The page you're looking for doesn't exist or has been moved.",
+    home: "Go home",
+    failedTitle: "This page didn't load",
+    failedBody: "Something went wrong on our end. You can try refreshing or head back home.",
+    retry: "Try again",
   },
   common: {
     exploreCollection: "Explore Our Collection",
@@ -45,12 +60,21 @@ export const en = {
     intro:
       "Traditional Persian sweets, baklava, cakes, cheesecakes and bread — a visual catalogue of previous creations, each made by hand.",
     emptyCategory: "Seasonal creations are shared on Instagram.",
+    categories: "Categories",
   },
   product: {
     story: "The story",
     ingredients: "Key ingredients",
     flavor: "Flavour profile",
     photoSoon: "Photograph coming soon",
+    gallery: {
+      open: "View larger",
+      title: "Photographs",
+      close: "Close",
+      previous: "Previous photograph",
+      next: "Next photograph",
+      count: "{current} of {total}",
+    },
     metaFallback: "A previous creation from the Sweet Tallinn portfolio, made by hand in Tallinn, Estonia.",
     back: "Back to the collection",
     more: "More from the collection",
@@ -200,10 +224,11 @@ export const en = {
       priceRange: {
         label: "Which price range would feel reasonable for a premium Persian pastry box?",
         options: {
-          under_15: "Under €15",
           "15_25": "€15–€25",
-          "25_40": "€25–€40",
-          over_40: "Over €40",
+          "25_35": "€25–€35",
+          "35_45": "€35–€45",
+          "45_55": "€45–€55",
+          over_55: "Over €55",
           not_sure: "Not sure",
         },
       },
@@ -211,8 +236,10 @@ export const en = {
         label: "Where are you located?",
         options: {
           tallinn: "Tallinn",
-          harjumaa: "Elsewhere in Harjumaa",
+          tartu: "Tartu",
           elsewhere_estonia: "Somewhere else in Estonia",
+          europe: "Another city in Europe",
+          world: "Somewhere else in the world",
         },
       },
     },
@@ -294,7 +321,7 @@ export const en = {
     metaDescription:
       "How Sweet Tallinn collects, uses and keeps information from its market research page, and how to exercise your rights under GDPR.",
     eyebrow: "Your data",
-    updated: "Last updated: 8 December 2026",
+    updated: "Last updated: 9 December 2026",
     sections: [
       {
         title: "Who we are",
@@ -306,7 +333,7 @@ export const en = {
       {
         title: "What we collect",
         paragraphs: [
-          "Product interest and survey answers. On the “Help Us Shape Sweet Tallinn” page we save which creations you select and, if you choose to answer, how often you would consider buying Persian sweets, which price range feels reasonable, and whether you are in Tallinn, elsewhere in Harjumaa or somewhere else in Estonia. These answers are saved without your name, email address, IP address or any other identifier, and they are not linked to your email address.",
+          "Product interest and survey answers. On the “Help Us Shape Sweet Tallinn” page we save which creations you select and, if you choose to answer, how often you would consider buying Persian sweets, which price range feels reasonable, and where you are located: Tallinn, Tartu, elsewhere in Estonia, another city in Europe or elsewhere in the world. These answers are saved without your name, email address, IP address or any other identifier, and they are not linked to your email address.",
           "Email address (optional). Only if you type it in and tick the consent box, we save your email address, the consent wording you agreed to, and the date and time.",
           "Page visits. We count visits to the research page, saving only the time of each visit, so we can see what share of visitors give feedback.",
           "In your browser. The research page keeps a small note in your browser so it remembers that you have already shared feedback and does not count the same visit twice. The note holds no personal information, and clearing your browser's site data removes it.",
@@ -339,6 +366,7 @@ export const en = {
           "It records the pages visited, where visitors came from, their country, browser, operating system and device type, how long they stay, how fast pages load, errors, and which buttons and links are clicked. Detailed data is kept for 90 days and daily summaries for a year.",
           "We record clicks and other actions for every visitor, unless your browser sends a Global Privacy Control signal. We count basic visit statistics for every visitor: pages visited, time on page, page speed and errors. This uses no cookies and doesn't identify you.",
           "Our hosting provider sets one strictly necessary cookie. It makes sure every page you load comes from the same version of the site. It holds no information about you and expires within 7 days.",
+          "Language choice. If you switch the language, the website saves your choice in a cookie and in your browser's storage for up to one year, so that every page opens in the language you picked. It holds only the language code and no information about you.",
           "Visitors are never asked to sign in. The private administrator area sets sign-in cookies for the site administrator only.",
         ],
       },

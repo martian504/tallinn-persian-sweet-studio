@@ -1,12 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { InterestForm } from "@/components/site/InterestForm";
 import { Ornament } from "@/components/site/Ornament";
-import { t } from "@/i18n";
+import { getDictionary } from "@/i18n";
+import { useI18n } from "@/i18n/use-i18n";
 
-const title = `${t.interest.title} — Sweet Tallinn`;
 
 export const Route = createFileRoute("/interest")({
-  head: () => ({
+  head: ({ match }) => {
+    const t = getDictionary(match.context.locale);
+    const title = `${t.interest.title} — Sweet Tallinn`;
+    return {
     meta: [
       { title },
       { name: "description", content: t.interest.metaDescription },
@@ -15,12 +18,14 @@ export const Route = createFileRoute("/interest")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-  }),
+    };
+  },
   component: InterestPage,
 });
 
 // Market research only: visitors say what they would like to see. Nothing is ordered or sold.
 function InterestPage() {
+  const { t } = useI18n();
   const i = t.interest;
   return (
     <div className="pt-20">

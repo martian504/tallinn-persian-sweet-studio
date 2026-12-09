@@ -7,13 +7,14 @@ import insta5 from "@/assets/instagram/insta-5.jpg.asset.json";
 import insta6 from "@/assets/instagram/insta-6.jpg.asset.json";
 import { Button } from "@/components/ui/button";
 import { site } from "@/content/site";
-import { t } from "@/i18n";
+import { useI18n } from "@/i18n/use-i18n";
 import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
 
 const tiles = [insta1, insta2, insta3, insta4, insta5, insta6];
 
 export function InstagramSection() {
+  const { t } = useI18n();
   return (
     <section className="bg-secondary py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">

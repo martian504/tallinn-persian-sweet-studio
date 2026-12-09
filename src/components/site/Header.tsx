@@ -2,24 +2,17 @@ import { Link, useLocation } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { site } from "@/content/site";
-import { t } from "@/i18n";
+import { readStoredLocale } from "@/i18n";
+import { useI18n } from "@/i18n/use-i18n";
 import { cn } from "@/lib/utils";
+import { LanguageSwitcher } from "./LanguageSwitcher";
 import { Logo } from "./Logo";
 
-// The brand name sits in the exact centre, with two links on each side of it.
-const leftLinks = [
-  { to: "/collection", label: t.nav.collection },
-  { to: "/story", label: t.nav.story },
-] as const;
-const rightLinks = [
-  { to: "/interest", label: t.nav.interest },
-  { to: "/contact", label: t.nav.contact },
-] as const;
-const links = [...leftLinks, ...rightLinks] as const;
+type To = "/collection" | "/story" | "/interest" | "/contact";
 
 const navClass = "hidden items-center gap-8 whitespace-nowrap lg:flex xl:gap-12";
 
-function NavLink({ to, label }: { to: (typeof links)[number]["to"]; label: string }) {
+function NavLink({ to, label }: { to: To; label: string }) {
   return (
     <Link
       to={to}
@@ -33,8 +26,19 @@ function NavLink({ to, label }: { to: (typeof links)[number]["to"]; label: strin
 
 export function Header() {
   const { pathname } = useLocation();
+  const { t, locale, setLocale } = useI18n();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+
+  // The brand name sits in the exact centre, with two links on each side of it.
+  const leftLinks: { to: To; label: string }[] = [
+    { to: "/collection", label: t.nav.collection },
+    { to: "/story", label: t.nav.story },
+  ];
+  const rightLinks: { to: To; label: string }[] = [
+    { to: "/interest", label: t.nav.interest },
+    { to: "/contact", label: t.nav.contact },
+  ];
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -44,6 +48,13 @@ export function Header() {
   }, []);
 
   useEffect(() => setOpen(false), [pathname]);
+
+  // If the server could not read the saved language (some browsers withhold the cookie
+  // inside an embedded preview), apply the choice kept in the browser.
+  useEffect(() => {
+    const stored = readStoredLocale();
+    if (stored && stored !== locale) setLocale(stored);
+  }, [locale, setLocale]);
 
   // On the home page the header floats over the opening section until the visitor scrolls.
   const overlay = pathname === "/" && !scrolled && !open;
@@ -57,9 +68,9 @@ export function Header() {
           : "border-b border-brass/30 bg-background/90 text-foreground backdrop-blur-md",
       )}
     >
-      <div className="mx-auto grid h-20 max-w-7xl grid-cols-[1fr_auto_1fr] items-center gap-x-8 px-5 sm:px-8 xl:gap-x-14">
+      <div className="mx-auto grid h-20 max-w-7xl grid-cols-[1fr_auto_1fr] items-center gap-x-6 px-5 sm:px-8 xl:gap-x-14">
         <div className="flex items-center lg:justify-end">
-          <nav className={navClass} aria-label="Main">
+          <nav className={navClass} aria-label={t.nav.main}>
             {leftLinks.map((l) => (
               <NavLink key={l.to} to={l.to} label={l.label} />
             ))}
@@ -79,20 +90,23 @@ export function Header() {
           <Logo className="[&>span:first-child]:text-xl xl:[&>span:first-child]:text-2xl" />
         </Link>
 
-        <nav className={navClass} aria-label="More">
-          {rightLinks.map((l) => (
-            <NavLink key={l.to} to={l.to} label={l.label} />
-          ))}
-        </nav>
+        <div className="flex items-center justify-end gap-x-6 lg:justify-between">
+          <nav className={navClass} aria-label={t.nav.more}>
+            {rightLinks.map((l) => (
+              <NavLink key={l.to} to={l.to} label={l.label} />
+            ))}
+          </nav>
+          <LanguageSwitcher />
+        </div>
       </div>
 
       {open ? (
         <nav
           className="border-t border-border bg-background px-5 pb-8 pt-4 lg:hidden"
-          aria-label="Mobile"
+          aria-label={t.nav.mobile}
         >
           <ul className="flex flex-col">
-            {[{ to: "/", label: t.nav.home } as const, ...links].map((l) => (
+            {[{ to: "/" as const, label: t.nav.home }, ...leftLinks, ...rightLinks].map((l) => (
               <li key={l.to} className="border-b border-border/70">
                 <Link to={l.to} className="block py-4 font-display text-2xl">
                   {l.label}

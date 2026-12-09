@@ -4,12 +4,15 @@ import { InstagramSection } from "@/components/site/InstagramSection";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { Button } from "@/components/ui/button";
 import { site } from "@/content/site";
-import { t } from "@/i18n";
+import { getDictionary } from "@/i18n";
+import { useI18n } from "@/i18n/use-i18n";
 
-const title = `${t.contact.title} — Sweet Tallinn`;
 
 export const Route = createFileRoute("/contact")({
-  head: () => ({
+  head: ({ match }) => {
+    const t = getDictionary(match.context.locale);
+    const title = `${t.contact.title} — Sweet Tallinn`;
+    return {
     meta: [
       { title },
       { name: "description", content: t.contact.metaDescription },
@@ -18,12 +21,14 @@ export const Route = createFileRoute("/contact")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-  }),
+    };
+  },
   component: ContactPage,
 });
 
 // A portfolio contact page: Instagram is for following the brand only. No forms, no orders.
 function ContactPage() {
+  const { t } = useI18n();
   const c = t.contact;
 
   return (

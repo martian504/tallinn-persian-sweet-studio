@@ -2,7 +2,8 @@ import { createFileRoute, redirect, useRouter } from "@tanstack/react-router";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { lovable } from "@/integrations/lovable-client";
-import { currentLocale, t } from "@/i18n";
+import { getDictionary } from "@/i18n";
+import { useI18n } from "@/i18n/use-i18n";
 
 export const Route = createFileRoute("/sign-in")({
   validateSearch: (
@@ -18,17 +19,21 @@ export const Route = createFileRoute("/sign-in")({
   beforeLoad: ({ context }) => {
     if (context.session) throw redirect({ to: "/dashboard" });
   },
-  head: () => ({
+  head: ({ match }) => {
+    const t = getDictionary(match.context.locale);
+    return {
     meta: [
       { title: `${t.signIn.title} — Sweet Tallinn` },
       { name: "description", content: t.signIn.metaDescription },
       { name: "robots", content: "noindex" },
     ],
-  }),
+    };
+  },
   component: SignInPage,
 });
 
 function SignInPage() {
+  const { locale, t } = useI18n();
   const s = t.signIn;
   const search = Route.useSearch();
   const router = useRouter();
@@ -37,7 +42,7 @@ function SignInPage() {
   const options = {
     callbackURL: "/dashboard",
     errorCallbackURL: "/sign-in",
-    locale: currentLocale,
+    locale,
   };
 
   // Called straight from the click, before any await, so the browser allows the sign-in window.

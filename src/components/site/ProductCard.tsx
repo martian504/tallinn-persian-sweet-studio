@@ -1,10 +1,11 @@
 import { Link } from "@tanstack/react-router";
 import type { Product } from "@/content/products";
-import { loc } from "@/i18n";
+import { useI18n } from "@/i18n/use-i18n";
 import { ProductPhoto } from "./ProductPhoto";
 
 // Cards show only the photograph and the name; everything else is on the product page.
 export function ProductCard({ product }: { product: Product }) {
+  const { loc } = useI18n();
   return (
     <article className="h-full">
       <Link to="/collection/$slug" params={{ slug: product.slug }} className="group block">

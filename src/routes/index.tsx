@@ -10,10 +10,13 @@ import { Star8 } from "@/components/site/Ornament";
 import { Button } from "@/components/ui/button";
 import { products } from "@/content/products";
 import { site } from "@/content/site";
-import { t } from "@/i18n";
+import { getDictionary } from "@/i18n";
+import { useI18n } from "@/i18n/use-i18n";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
+  head: ({ match }) => {
+    const t = getDictionary(match.context.locale);
+    return {
     meta: [
       { title: t.meta.siteTitle },
       { name: "description", content: t.meta.siteDescription },
@@ -22,11 +25,13 @@ export const Route = createFileRoute("/")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-  }),
+    };
+  },
   component: Index,
 });
 
 function Index() {
+  const { t } = useI18n();
   const featured = products.filter((p) => p.featured).slice(0, 4);
   const h = t.home;
 

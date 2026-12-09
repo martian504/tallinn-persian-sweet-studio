@@ -2,11 +2,12 @@ import { Link } from "@tanstack/react-router";
 import { Instagram } from "lucide-react";
 import { site } from "@/content/site";
 import { lovable } from "@/integrations/lovable-client";
-import { t } from "@/i18n";
+import { useI18n } from "@/i18n/use-i18n";
 import { Logo } from "./Logo";
 
 export function Footer() {
   const { data: session } = lovable.auth.useSession();
+  const { t } = useI18n();
   return (
     <footer className="pattern-tile bg-chocolate pt-5 text-cream [--pattern-opacity:0.07]">
       <div aria-hidden className="frieze opacity-60" />

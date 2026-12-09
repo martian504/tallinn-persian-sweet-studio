@@ -29,6 +29,13 @@
       "when": 1796765993897,
       "tag": "0003_interest_research",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796808525006,
+      "tag": "0004_survey_options_update",
+      "breakpoints": true
     }
   ]
 }

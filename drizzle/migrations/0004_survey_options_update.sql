@@ -1,0 +1,4 @@
+ALTER TABLE public.interest_submissions DROP CONSTRAINT interest_submissions_price_range_check;
+ALTER TABLE public.interest_submissions ADD CONSTRAINT interest_submissions_price_range_check CHECK (price_range = ANY (ARRAY['15_25'::text, '25_35'::text, '35_45'::text, '45_55'::text, 'over_55'::text, 'not_sure'::text]));
+ALTER TABLE public.interest_submissions DROP CONSTRAINT interest_submissions_location_check;
+ALTER TABLE public.interest_submissions ADD CONSTRAINT interest_submissions_location_check CHECK (location = ANY (ARRAY['tallinn'::text, 'tartu'::text, 'elsewhere_estonia'::text, 'europe'::text, 'world'::text]));

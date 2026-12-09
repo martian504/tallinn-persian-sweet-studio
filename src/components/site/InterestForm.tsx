@@ -5,7 +5,7 @@ import { Check } from "lucide-react";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { products } from "@/content/products";
-import { loc, t } from "@/i18n";
+import { useI18n } from "@/i18n/use-i18n";
 import { joinWaitlist, recordInterestVisit, submitInterest } from "@/lib/interest.functions";
 import { frequencyIds, locationIds, priceRangeIds, waitlistSchema } from "@/lib/interest.schema";
 import { cn } from "@/lib/utils";
@@ -77,6 +77,7 @@ function StepHeading({ step, title, hint }: { step: string; title: string; hint:
 }
 
 export function InterestForm() {
+  const { loc, t } = useI18n();
   const i = t.interest;
   const [selected, setSelected] = useState<string[]>([]);
   const [answers, setAnswers] = useState<Answers>({});
@@ -263,6 +264,7 @@ export function InterestForm() {
 }
 
 function WaitlistForm() {
+  const { locale, t } = useI18n();
   const w = t.interest.waitlist;
   const [email, setEmail] = useState("");
   const [consent, setConsent] = useState(false);
@@ -273,7 +275,9 @@ function WaitlistForm() {
   const join = useServerFn(joinWaitlist);
 
   const mutation = useMutation({
-    mutationFn: (data: { email: string; consent: true; website: string }) => join({ data }),
+    mutationFn: (data: { email: string; consent: true; website: string }) =>
+      // The language is sent so the consent wording saved is the one this visitor read.
+      join({ data: { ...data, locale } }),
   });
 
   function onSubmit(event: FormEvent) {

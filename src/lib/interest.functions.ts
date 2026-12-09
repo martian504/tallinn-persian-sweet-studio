@@ -1,5 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
-import { en } from "@/i18n/locales/en";
+import { getDictionary } from "@/i18n";
 import { interestSchema, waitlistSchema } from "./interest.schema";
 import {
   purgeExpiredResearchData,
@@ -23,7 +23,8 @@ export const joinWaitlist = createServerFn({ method: "POST" })
   .inputValidator((data) => waitlistSchema.parse(data))
   .handler(async ({ data }) => {
     if (data.website) return { ok: true };
-    await saveWaitlistSignup(data.email, en.interest.waitlist.consent);
+    // Saved in the language the visitor read it in.
+    await saveWaitlistSignup(data.email, getDictionary(data.locale).interest.waitlist.consent);
     return { ok: true };
   });
 

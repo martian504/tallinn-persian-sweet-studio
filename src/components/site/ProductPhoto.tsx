@@ -1,5 +1,5 @@
 import type { Product } from "@/content/products";
-import { loc, t } from "@/i18n";
+import { useI18n } from "@/i18n/use-i18n";
 import { cn } from "@/lib/utils";
 
 /** A product's main photograph, or a quiet placeholder until the owner's own photo is added. */
@@ -12,6 +12,7 @@ export function ProductPhoto({
   priority?: boolean;
   className?: string;
 }) {
+  const { loc, t } = useI18n();
   const image = product.images[0];
   if (!image) {
     return (

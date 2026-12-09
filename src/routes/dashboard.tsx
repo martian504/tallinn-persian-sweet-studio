@@ -5,7 +5,8 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { products } from "@/content/products";
 import { lovable } from "@/integrations/lovable-client";
-import { currentLocale, loc, t } from "@/i18n";
+import { getDictionary, locales } from "@/i18n";
+import { useI18n } from "@/i18n/use-i18n";
 import { getDashboard, removeWaitlistEntry } from "@/lib/dashboard.functions";
 import { frequencyIds, locationIds, priceRangeIds } from "@/lib/interest.schema";
 
@@ -14,16 +15,14 @@ export const Route = createFileRoute("/dashboard")({
   beforeLoad: ({ context }) => {
     if (!context.session) throw redirect({ to: "/sign-in" });
   },
-  head: () => ({
+  head: ({ match }) => ({
     meta: [
-      { title: `${t.dashboard.title} — Sweet Tallinn` },
+      { title: `${getDictionary(match.context.locale).dashboard.title} — Sweet Tallinn` },
       { name: "robots", content: "noindex" },
     ],
   }),
   component: DashboardPage,
 });
-
-const d = t.dashboard;
 
 function Bars({ rows }: { rows: { label: string; count: number }[] }) {
   const max = Math.max(1, ...rows.map((r) => r.count));
@@ -73,6 +72,7 @@ function Distribution<T extends string>({
   labels: Record<T, string>;
   counts: Record<string, number>;
 }) {
+  const d = useI18n().t.dashboard;
   const rows = ids.map((id) => ({ label: labels[id], count: counts[id] ?? 0 }));
   const any = rows.some((r) => r.count > 0);
   return (
@@ -83,6 +83,8 @@ function Distribution<T extends string>({
 }
 
 function AccountBar() {
+  const { locale, t } = useI18n();
+  const d = t.dashboard;
   const { data: session } = lovable.auth.useSession();
   const router = useRouter();
   const [problem, setProblem] = useState<string | null>(null);
@@ -97,7 +99,7 @@ function AccountBar() {
         className="eyebrow link-underline pb-1"
         onClick={() => {
           setProblem(null);
-          const { error } = lovable.auth.openAccount({ locale: currentLocale });
+          const { error } = lovable.auth.openAccount({ locale });
           if (error) setProblem(d.error);
         }}
       >
@@ -129,6 +131,8 @@ function AccountBar() {
 }
 
 function DashboardPage() {
+  const { locale, loc, t } = useI18n();
+  const d = t.dashboard;
   const fetchDashboard = useServerFn(getDashboard);
   const remove = useServerFn(removeWaitlistEntry);
   const queryClient = useQueryClient();
@@ -247,7 +251,7 @@ function DashboardPage() {
                         <span className="min-w-0">
                           <span className="block truncate">{entry.email}</span>
                           <span className="text-sm text-muted-foreground">
-                            {new Date(entry.createdAt).toLocaleDateString("en-GB", {
+                            {new Date(entry.createdAt).toLocaleDateString(locales[locale].dateLocale, {
                               day: "numeric",
                               month: "short",
                               year: "numeric",

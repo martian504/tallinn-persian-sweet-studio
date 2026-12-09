@@ -4,12 +4,15 @@ import { Reveal } from "@/components/site/Reveal";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { categories, productsIn } from "@/content/products";
 import { site } from "@/content/site";
-import { loc, t } from "@/i18n";
+import { getDictionary } from "@/i18n";
+import { useI18n } from "@/i18n/use-i18n";
 
-const title = `${t.collection.title} — Sweet Tallinn`;
 
 export const Route = createFileRoute("/collection/")({
-  head: () => ({
+  head: ({ match }) => {
+    const t = getDictionary(match.context.locale);
+    const title = `${t.collection.title} — Sweet Tallinn`;
+    return {
     meta: [
       { title },
       { name: "description", content: t.collection.metaDescription },
@@ -18,18 +21,20 @@ export const Route = createFileRoute("/collection/")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-  }),
+    };
+  },
   component: CollectionPage,
 });
 
 function CollectionPage() {
+  const { loc, t } = useI18n();
   return (
     <div className="pt-20">
       <header className="mx-auto max-w-7xl px-5 pb-10 pt-16 sm:px-8 sm:pt-24">
         <SectionHeading as="h1" eyebrow={t.collection.eyebrow} title={t.collection.title}>
           {t.collection.intro}
         </SectionHeading>
-        <nav aria-label="Categories" className="mt-12 border-y border-brass/40">
+        <nav aria-label={t.collection.categories} className="mt-12 border-y border-brass/40">
           <ul className="flex flex-wrap items-center justify-center gap-x-8 gap-y-2 py-4">
             {categories.map((c) => (
               <li key={c.id}>

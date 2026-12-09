@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -17,7 +18,16 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
 import { lovable } from "@/integrations/lovable-client";
-import { currentLocale, locales, t } from "@/i18n";
+import {
+  defaultLocale,
+  getDictionary,
+  localeFromCookieHeader,
+  locales,
+  readStoredLocale,
+  toLocale,
+  type Locale,
+} from "@/i18n";
+import { useI18n } from "@/i18n/use-i18n";
 
 // Reads who is signed in (only the site administrator ever is). Never returns the session token.
 const getClientSessionFn = createServerFn({ method: "GET" }).handler(async () => {
@@ -28,21 +38,33 @@ const getClientSessionFn = createServerFn({ method: "GET" }).handler(async () =>
   return request ? lovableServer.auth.getClientSession({ request }) : null;
 });
 
+// The language the visitor picked, read from the cookie so the first render is already right.
+const getLocaleFn = createServerFn({ method: "GET" }).handler(async (): Promise<Locale> => {
+  const { getRequest } = await import("@tanstack/react-start/server");
+  return localeFromCookieHeader(getRequest()?.headers.get("cookie")) ?? defaultLocale;
+});
+
+async function resolveLocale(): Promise<Locale> {
+  if (typeof document !== "undefined") return readStoredLocale() ?? defaultLocale;
+  return getLocaleFn().catch(() => defaultLocale);
+}
+
 function NotFoundComponent() {
+  const e = useI18n().t.errors;
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-7xl text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
+        <h2 className="mt-4 text-xl font-semibold text-foreground">{e.notFoundTitle}</h2>
         <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
+          {e.notFoundBody}
         </p>
         <div className="mt-6">
           <Link
             to="/"
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            Go home
+            {e.home}
           </Link>
         </div>
       </div>
@@ -53,6 +75,7 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
+  const e = useI18n().t.errors;
   useEffect(() => {
     reportLovableError(error, { boundary: "tanstack_root_error_component" });
   }, [error]);
@@ -61,10 +84,10 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          This page didn't load
+          {e.failedTitle}
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong on our end. You can try refreshing or head back home.
+          {e.failedBody}
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
@@ -74,13 +97,13 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
             }}
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            Try again
+            {e.retry}
           </button>
           <a
             href="/"
             className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
           >
-            Go home
+            {e.home}
           </a>
         </div>
       </div>
@@ -91,13 +114,19 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   headers: () => ({ "Cache-Control": "private, no-store" }),
   // A failed read falls back to signed out, so public pages still render.
-  beforeLoad: async () => ({
-    session: await getClientSessionFn().catch((error) => {
-      console.error("Failed to load the session", error);
-      return null;
-    }),
-  }),
-  head: () => ({
+  beforeLoad: async () => {
+    const [session, locale] = await Promise.all([
+      getClientSessionFn().catch((error) => {
+        console.error("Failed to load the session", error);
+        return null;
+      }),
+      resolveLocale(),
+    ]);
+    return { session, locale };
+  },
+  head: ({ match }) => {
+    const t = getDictionary(match.context.locale);
+    return {
     // Replace these placeholders with the app's name and description when first building the app.
     // Each content route, / included, must still set its own head(). Never add og:image or
     // twitter:image here: every page without its own would inherit the root's preview image.
@@ -125,7 +154,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap",
       },
     ],
-  }),
+    };
+  },
   shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,
@@ -133,8 +163,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  const locale = useRouterState({
+    select: (state) =>
+      toLocale((state.matches[0]?.context as { locale?: unknown } | undefined)?.locale),
+  });
   return (
-    <html lang={currentLocale} dir={locales[currentLocale].dir}>
+    <html lang={locale} dir={locales[locale].dir}>
       <head>
         <HeadContent />
       </head>

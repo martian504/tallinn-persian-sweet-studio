@@ -8,12 +8,15 @@ import { Ornament } from "@/components/site/Ornament";
 import { Reveal } from "@/components/site/Reveal";
 import { Button } from "@/components/ui/button";
 import { getProduct } from "@/content/products";
-import { loc, t } from "@/i18n";
+import { getDictionary } from "@/i18n";
+import { useI18n } from "@/i18n/use-i18n";
 
-const title = `${t.story.title} — Sweet Tallinn`;
 
 export const Route = createFileRoute("/story")({
-  head: () => ({
+  head: ({ match }) => {
+    const t = getDictionary(match.context.locale);
+    const title = `${t.story.title} — Sweet Tallinn`;
+    return {
     meta: [
       { title },
       { name: "description", content: t.story.metaDescription },
@@ -22,7 +25,8 @@ export const Route = createFileRoute("/story")({
       { property: "og:type", content: "article" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-  }),
+    };
+  },
   component: StoryPage,
 });
 
@@ -30,6 +34,7 @@ export const Route = createFileRoute("/story")({
 const ingredientImages = [saffronImage.url, pistachioImage.url, rosewaterImage.url];
 
 function StoryPage() {
+  const { loc, t } = useI18n();
   const s = t.story;
   const [opening, ...paragraphs] = s.paragraphs;
   // The sweets pictured here are the owner's own photograph, taken from the catalogue.

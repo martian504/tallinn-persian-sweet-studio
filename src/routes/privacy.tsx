@@ -1,12 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { RichText } from "@/components/site/RichText";
 import { site } from "@/content/site";
-import { t } from "@/i18n";
+import { getDictionary } from "@/i18n";
+import { useI18n } from "@/i18n/use-i18n";
 
-const title = `${t.privacy.title} — Sweet Tallinn`;
 
 export const Route = createFileRoute("/privacy")({
-  head: () => ({
+  head: ({ match }) => {
+    const t = getDictionary(match.context.locale);
+    const title = `${t.privacy.title} — Sweet Tallinn`;
+    return {
     meta: [
       { title },
       { name: "description", content: t.privacy.metaDescription },
@@ -15,11 +18,13 @@ export const Route = createFileRoute("/privacy")({
       { property: "og:type", content: "article" },
       { name: "twitter:card", content: "summary" },
     ],
-  }),
+    };
+  },
   component: PrivacyPage,
 });
 
 function PrivacyPage() {
+  const { t } = useI18n();
   const p = t.privacy;
   const months = String(site.researchRetentionMonths);
   return (

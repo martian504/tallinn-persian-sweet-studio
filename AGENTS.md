@@ -32,7 +32,12 @@ use the editor.
 ## Project rules
 
 - Products live only in `src/content/products.ts`; cards and product pages render from that list. Why: the owner must be able to change the collection in one place.
-- All visible UI copy lives in `src/i18n/locales/en.ts` and product text uses `Localized` objects read with `loc()`. Why: Estonian and Persian are planned; components must not hard-code copy.
+- UI copy lives in `src/i18n/locales/<lang>.ts` (same keys per language) and product text is a `Localized` with every language. Why: the owner requires every text in each language.
+- Read copy with `useI18n()` in components and `getDictionary(match.context.locale)` in `head()`, never at module scope. Why: the language is per visitor.
+- The language is resolved only in the root `beforeLoad` and changed only via `setLocale`. Why: first render, later pages and `<html lang>` stay in step.
+- Survey option ids in `src/lib/interest.schema.ts` must equal the check constraints on `interest_submissions`. Why: a missing option renders but fails to save.
+- The waitlist saves the consent sentence in the language sent with the sign-up. Why: stored consent must be the wording the visitor read.
+- Product photographs open only through `src/components/site/Lightbox.tsx`, shown whole. Why: the owner forbids cropping in the viewer.
 - Brand and contact values live in `src/content/site.ts`. Why: one place to change handles and links.
 - No prices, sizes, availability, order buttons, order forms, cart, checkout or payment code, and no price fields in product data; `src/test/catalogue.test.ts` enforces this. Why: the site is a portfolio of previous work, not an operating food business.
 - The one exception is the market research page (`/interest`, copy under `en.interest`): a wishlist, an optional survey that asks about a price range, and an optional consented email waitlist. It records interest only. Why: the owner is testing demand before deciding to register a business.
